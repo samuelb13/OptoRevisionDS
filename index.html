@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OptoLab — Révisions DS Optoélectronique BUT3 MP</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%23ff3b5c'/><circle cx='16' cy='16' r='12' fill='none' stroke='%23ff3b5c' stroke-opacity='.4' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script>/* Show any JS error on the page itself, so it can be reported without devtools. */
+window.addEventListener('error', e => { const d = document.createElement('div'); d.style.cssText = 'background:#ff3b5c;color:#fff;padding:10px 16px;font:14px monospace'; d.textContent = 'Erreur : ' + e.message + ' (ligne ' + e.lineno + ')'; (document.body || document.documentElement).prepend(d); });</script>
+<style>
+:root{
+  --bg:#0a0d16; --bg2:#0f1320; --panel:#141a2b; --panel2:#1a2136; --line:#262e47;
+  --tx:#e8ebf4; --mu:#8d96b2; --red:#ff3b5c; --grn:#35f0a0; --ir:#a78bfa; --amb:#ffb547; --cy:#4cc9f0;
+  --r:14px; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'Space Grotesk',system-ui,sans-serif;
+  background-image:radial-gradient(1200px 500px at 85% -10%,#ff3b5c14,transparent 60%),radial-gradient(900px 500px at -10% 10%,#a78bfa12,transparent 60%);
+  min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--cy)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 22px;
+  background:#0a0d16d9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-size:20px;color:var(--tx);text-decoration:none;display:flex;align-items:center;gap:9px;letter-spacing:-.5px}
+.logo b{color:var(--red)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red),0 0 30px var(--red)}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a{color:var(--mu);text-decoration:none;padding:6px 11px;border-radius:9px;font-size:14.5px;transition:.15s}
+nav a:hover{color:var(--tx);background:var(--panel)}
+nav a.on{color:var(--tx);background:var(--panel2);box-shadow:inset 0 -2px 0 var(--red)}
+nav a.hot{color:var(--amb)}
+.xp{font-family:var(--mono);font-size:13px;color:var(--amb);white-space:nowrap}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:28px 22px 60px}
+.foot{color:var(--mu);font-size:12.5px;text-align:center;padding:18px;border-top:1px solid var(--line)}
+h1{font-size:34px;letter-spacing:-1px;margin:.2em 0 .3em;line-height:1.15}
+h2{font-size:24px;letter-spacing:-.5px;margin:1.6em 0 .5em}
+h3{font-size:18.5px;margin:1.3em 0 .4em;color:#fff}
+.sub{color:var(--mu);margin-top:0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative;overflow:hidden}
+a.card{color:var(--tx);text-decoration:none;transition:.18s;display:block}
+a.card:hover{transform:translateY(-2px);border-color:var(--c,var(--red));box-shadow:0 8px 30px -10px var(--c,var(--red))}
+.card .ic{font-size:26px}
+.card h3{margin:.3em 0 .2em}
+.card p{color:var(--mu);margin:0;font-size:14.5px}
+.beam{position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--c,var(--red)),transparent)}
+.bar{height:7px;background:var(--bg2);border-radius:9px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--c,var(--grn));border-radius:9px;transition:width .5s}
+.pill{display:inline-block;font-size:12px;font-family:var(--mono);padding:2px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mu);margin:2px 4px 2px 0}
+.pill.c{border-color:var(--c);color:var(--c)}
+.btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:15px;font-weight:600;padding:9px 16px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--tx);cursor:pointer;transition:.15s;text-decoration:none}
+.btn:hover{border-color:var(--mu)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn.p:hover{filter:brightness(1.1)}
+.btn.g{border-color:#35f0a066;color:var(--grn)}
+.btn.a{border-color:#ffb54766;color:var(--amb)}
+.btn.r{border-color:#ff3b5c66;color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input{font:inherit;background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+input[type=range]{padding:0;accent-color:var(--red);width:100%}
+/* course */
+.layout{display:grid;grid-template-columns:220px 1fr;gap:30px}
+.toc{position:sticky;top:80px;align-self:start;font-size:14px}
+.toc a{display:block;color:var(--mu);text-decoration:none;padding:5px 10px;border-left:2px solid var(--line)}
+.toc a:hover,.toc a.on{color:var(--tx);border-color:var(--c,var(--red))}
+.prose{min-width:0}
+.prose p,.prose li{color:#d4d8e6}
+.prose ul{padding-left:20px}
+.f{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--c,var(--red));border-radius:10px;padding:10px 16px;margin:12px 0;overflow-x:auto}
+.f .katex-display{margin:.4em 0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px}
+.box b:first-child{display:block;margin-bottom:2px}
+.trap{background:#ff3b5c12;border:1px solid #ff3b5c44}
+.trap b:first-child{color:var(--red)}
+.tip{background:#35f0a010;border:1px solid #35f0a040}
+.tip b:first-child{color:var(--grn)}
+.exam{background:#ffb54710;border:1px solid #ffb54744}
+.exam b:first-child{color:var(--amb)}
+.fig{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;margin:14px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:13px;color:var(--mu)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{color:var(--mu);font-weight:500}
+.chap-nav{display:flex;justify-content:space-between;margin-top:40px;gap:10px}
+/* flashcards */
+.flip{perspective:1400px;max-width:680px;margin:20px auto;cursor:pointer;min-height:300px}
+.flip .in{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:300px}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:30px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:19px;overflow:auto}
+.face.back{transform:rotateY(180deg);background:var(--panel2);font-size:16.5px;text-align:left;align-items:stretch}
+.face small{position:absolute;top:14px;left:18px;color:var(--mu);font-size:12px;font-family:var(--mono)}
+.grade{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.boxes{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.boxes span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:7px;background:var(--panel);border:1px solid var(--line);color:var(--mu)}
+/* qcm */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:14px 0}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0;cursor:pointer;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--mu)}
+.opt.ok{border-color:var(--grn);background:#35f0a018}
+.opt.ko{border-color:var(--red);background:#ff3b5c18}
+.opt:disabled{cursor:default}
+.exp{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--bg2);font-size:15px;border-left:3px solid var(--amb)}
+.prog{font-family:var(--mono);color:var(--mu);font-size:13px}
+.score{font-size:60px;font-weight:700;letter-spacing:-2px}
+.timer{font-family:var(--mono);font-size:22px;color:var(--amb)}
+.timer.low{color:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.4}}
+/* exos */
+.step{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--panel);overflow:hidden}
+.step>.sq{padding:12px 16px;display:flex;gap:10px;align-items:flex-start}
+.step>.sq .n{font-family:var(--mono);color:var(--c,var(--red));font-weight:600;min-width:26px}
+.step>.sa{display:none;padding:4px 18px 14px 52px;border-top:1px dashed var(--line);background:var(--bg2)}
+.step.open>.sa{display:block}
+.step .rv{margin-left:auto;flex-shrink:0;font-size:13px;padding:4px 10px}
+.enonce{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+/* sims */
+.sim{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:18px 0}
+.sim .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 22px;margin:10px 0}
+.sim label{font-size:14px;color:var(--mu);display:block}
+.sim label b{color:var(--tx);font-family:var(--mono);font-weight:600}
+.sim canvas{width:100%;height:260px;background:var(--bg2);border-radius:10px;border:1px solid var(--line)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.out div{background:var(--bg2);border-radius:9px;padding:8px 12px;font-size:13px;color:var(--mu)}
+.out div b{display:block;font-family:var(--mono);color:var(--tx);font-size:16px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:stretch;margin-bottom:26px}
+.big{font-size:44px;font-weight:700;font-family:var(--mono);letter-spacing:-2px;line-height:1}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpis .card{padding:14px}
+.kpis .card span{color:var(--mu);font-size:13px}
+.laserline{height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);margin:22px 0;box-shadow:0 0 12px var(--red);opacity:.6}
+@media (max-width:820px){nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}.layout,.hero{grid-template-columns:1fr}.toc{position:static;display:none}h1{font-size:27px}main{padding:18px 14px}.top{padding:8px 12px}}
+@media print{.top,.foot,.toc,.btn,.chap-nav{display:none}body{background:#fff;color:#000}.f,.card{background:#fff;color:#000;border-color:#999}.prose p,.prose li{color:#000}.layout{display:block}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="#/" class="logo"><span class="dot"></span>Opto<b>Lab</b></a>
+  <nav id="nav">
+    <a href="#/">Tableau de bord</a>
+    <a href="#/cours">Cours</a>
+    <a href="#/formulaire">Formulaire</a>
+    <a href="#/flash">Flashcards</a>
+    <a href="#/qcm">QCM</a>
+    <a href="#/exos">Exos &amp; annales</a>
+    <a href="#/sims">Simulateurs</a>
+    <a href="#/blanc" class="hot">DS blanc</a>
+  </nav>
+  <div class="xp" id="xp" title="Points d'expérience"></div>
+</header>
+<main id="app"></main>
+<footer class="foot">Contenu tiré du cours (P. Signoret) et du poly TD/TP 2026-2027 — BUT3 Mesures Physiques, Montpellier. Progression enregistrée dans ce navigateur. · <b>v2 (fichier unique)</b></footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+window.addEventListener("DOMContentLoaded",()=>{
+// Fiches de cours. String.raw keeps LaTeX backslashes intact.
+const CHAPTERS = [
+{ id:'laser', icon:'🔴', color:'#ff3b5c', title:'Le laser : principe & briques de base', src:'Cours §1.1 · TD2 · Annale 2024 (Q5, Q6)', html: String.raw`
+<h2>Les 3 briques de base d'un laser</h2>
+<p>LASER = <b>L</b>ight <b>A</b>mplification by <b>S</b>timulated <b>E</b>mission of <b>R</b>adiation. Un laser, c'est un <b>oscillateur optique</b> qui comprend toujours :</p>
+<ol>
+<li><b>Un milieu amplificateur (milieu à gain)</b> : il amplifie la lumière par émission stimulée, sur une plage spectrale de quelques dizaines de nm (la <i>courbe de gain</i>). Exemples : gaz He-Ne, cristal Nd:YAG, rubis, semi-conducteur (GaAs, InGaAsP…).</li>
+<li><b>Un système de pompage</b> : il apporte l'énergie qui crée l'<b>inversion de population</b>. Le pompage peut être optique (lampe flash, autre laser) ou électrique (décharge dans un gaz, courant injecté dans une diode).</li>
+<li><b>Une cavité résonante</b> (2 miroirs, Fabry-Pérot) : elle crée la <b>contre-réaction</b> en renvoyant la lumière dans le milieu à gain. Elle sélectionne aussi les fréquences permises (modes longitudinaux) et la géométrie du faisceau (modes transverses).</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk" font-size="13" fill="#8d96b2">
+<rect x="70" y="20" width="10" height="90" fill="#cfd6ea"/><rect x="470" y="20" width="10" height="90" fill="#cfd6ea" opacity=".6"/>
+<rect x="170" y="42" width="210" height="46" rx="8" fill="#ff3b5c22" stroke="#ff3b5c"/>
+<text x="275" y="70" text-anchor="middle" fill="#e8ebf4">milieu à gain</text>
+<path d="M80 58 H470 M470 72 H80" stroke="#ff3b5c" stroke-width="2"/><path d="M480 65 H555" stroke="#ff3b5c" stroke-width="4" style="filter:drop-shadow(0 0 4px #ff3b5c)"/>
+<path d="M275 140 V95" stroke="#ffb547" stroke-width="2" marker-end="url(#ar)"/><text x="285" y="135" fill="#ffb547">pompage</text>
+<text x="40" y="130">miroir R₁≈100%</text><text x="430" y="130">miroir R₂ &lt; 1</text>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb547"/></marker></defs></svg>
+<figcaption>Schéma de principe : un milieu à gain pompé, placé dans une cavité Fabry-Pérot. Le faisceau utile sort par le miroir partiellement réfléchissant.</figcaption></figure>
+<div class="box exam"><b>Tombé au DS (2024 Q5, TD2)</b>« Rappelez et détaillez les 3 briques de base d'un laser. » Cite les 3 éléments ET explique le rôle de chacun.</div>
+
+<h2>Absorption, émission spontanée, émission stimulée</h2>
+<ul>
+<li><b>Absorption</b> : un photon d'énergie $h\nu = E_2-E_1$ fait passer un électron du niveau fondamental $E_1$ au niveau excité $E_2$.</li>
+<li><b>Émission spontanée</b> : l'électron excité retombe seul et émet un photon de direction, de phase et de polarisation aléatoires. Elle est incohérente (c'est le cas d'une LED ou d'une SLED).</li>
+<li><b>Émission stimulée</b> : un photon incident $h\nu$ provoque la désexcitation. Le photon émis est un <b>clone</b> du photon incident (même fréquence, même direction, même phase, même polarisation), d'où l'<b>amplification cohérente</b>.</li>
+</ul>
+<h2>Inversion de population & pompage</h2>
+<p>À l'équilibre thermique, $N_1 \gt  N_2$ (statistique de Boltzmann) et l'absorption l'emporte. Pour amplifier, il faut <b>$N_2 \gt  N_1$</b> : c'est l'inversion de population.</p>
+<div class="box trap"><b>Pourquoi 2 niveaux ne suffisent pas (Annale 2024 Q6)</b>Avec seulement 2 niveaux, le pompage optique excite les atomes, mais l'onde de pompe provoque aussi de l'émission stimulée vers le bas : absorption et émission stimulée ont la même probabilité ($B_{12}=B_{21}$). On atteint au mieux $N_2 = N_1$ : le milieu devient <b>transparent</b> (saturation), mais l'inversion est impossible.</div>
+<ul>
+<li><b>Pompage à 3 niveaux</b> (laser à rubis, Maiman, 1960) : pompage vers $E_3$, désexcitation rapide non radiative vers le niveau métastable $E_2$, puis transition laser $E_2\to E_1$. Inconvénient : le niveau bas $E_1$ est le fondamental, qui est très peuplé. Il faut donc pomper plus de la moitié des atomes.</li>
+<li><b>Pompage à 4 niveaux</b> (Nd:YAG, Nd³⁺:Y₃Al₅O₁₂) : la transition laser se fait entre $E_3$ et $E_2$, puis $E_2$ se vide rapidement vers $E_1$. <b>Avantage</b> : le niveau bas de la transition laser est très faiblement peuplé à l'équilibre thermique, donc l'inversion est facile et le seuil bas.</li>
+<li><b>Pompage électrique</b> : par décharge (laser à gaz, He-Ne) ou par injection de courant dans une jonction PN (diode laser).</li>
+</ul>
+
+<h2>Le laser He-Ne (Annale 2025, TD2)</h2>
+<p>Une décharge électrique excite les atomes d'<b>hélium</b> vers des niveaux <b>métastables</b> (2¹S₀ et 2³S₁). Par <b>collisions</b>, ils transfèrent leur énergie aux atomes de <b>néon</b> (niveaux 5s et 4s, d'énergie quasi égale), ce qui crée l'inversion de population dans le néon. Le néon émet ensuite sur plusieurs raies :</p>
+<table><tr><th>Transition Ne</th><th>λ</th></tr>
+<tr><td>5s → 4p</td><td>3391 nm (IR)</td></tr><tr><td>5s → 3p</td><td><b style="color:var(--red)">632,8 nm (rouge)</b> · 543 nm (vert)</td></tr><tr><td>4s → 3p</td><td>1152 nm · 1523 nm (IR)</td></tr></table>
+<div class="box tip"><b>Sélection de la raie rouge</b>Ce sont les <b>miroirs diélectriques multicouches</b> de la cavité qui font la sélection : ils réfléchissent fortement à 632,8 nm et peu aux autres raies. Les autres raies ne passent donc pas le seuil (les pertes y sont supérieures au gain).</div>
+
+<h2>Les grandes familles de lasers</h2>
+<table><tr><th>Type</th><th>Exemples</th><th>À retenir</th></tr>
+<tr><td>Gaz</td><td>He-Ne, Argon, CO₂</td><td>Pompage électrique par décharge. Pas de flexibilité en λ, encombrants.</td></tr>
+<tr><td>Colorant</td><td>Rhodamine 6G</td><td>Accordables, mais durée de vie et fiabilité limitées.</td></tr>
+<tr><td>Solides</td><td>Rubis, Nd:YAG, laser à fibre</td><td>Pompage optique (lampe ou diode).</td></tr>
+<tr><td>Semi-conducteur</td><td>Diode laser, VCSEL</td><td>Pompage électrique, compacts. Cavité formée par les faces clivées ($R\approx30\%$). Faisceau <b>elliptique</b> (≈ 60° × 30°).</td></tr></table>
+
+<h2>Repères historiques</h2>
+<table><tr><td><b>1917</b></td><td>Einstein : prédiction théorique de l'émission stimulée (Nobel 1921 pour l'effet photoélectrique)</td></tr>
+<tr><td><b>≈1950</b></td><td>Kastler &amp; Brossel : pompage optique, inversion de population (Nobel 1966)</td></tr>
+<tr><td><b>1954</b></td><td>Townes : 1<sup>er</sup> MASER, Microwave Amplification… (Nobel 1964)</td></tr>
+<tr><td><b>1960</b></td><td>Maiman : 1<sup>er</sup> LASER, rubis pompé par lampe flash</td></tr>
+<tr><td><b>1961</b></td><td>1<sup>er</sup> laser à gaz He-Ne</td></tr>
+<tr><td><b>1896</b></td><td>Fabry &amp; Pérot : cavité à 2 miroirs plans parallèles</td></tr></table>
+
+<h2>Longueur d'onde dans un matériau</h2>
+<div class="f">$$\nu \text{ inchangée},\qquad v=\frac{c}{n},\qquad \lambda_{\text{matériau}} = \frac{\lambda_0}{n}$$</div>
+<div class="box exam"><b>QCM 2025 n°1</b>Une diode laser ($n = 3{,}5$) émet à 1550 nm dans l'air. Dans le milieu à gain : $\lambda = 1550/3{,}5 \approx$ <b>443 nm</b>. La fréquence, elle, ne change pas.</div>
+`},
+
+{ id:'cavite', icon:'🟣', color:'#a78bfa', title:'Cavité Fabry-Pérot & largeur de raie', src:'Cours §1.2 · TD1 · TD4 · QCM 2025', html: String.raw`
+<h2>Condition sur le gain (seuil laser)</h2>
+<p>On suit une puissance $P(0)$ sur un aller-retour dans une cavité de longueur $L$ : gain $g$, pertes internes $\alpha_i$, miroirs $R_1$, $R_2$.</p>
+<div class="f">$$R_1R_2\,P(0)\,e^{2(g-\alpha_i)L} \ge P(0) \;\Longrightarrow\; g \ge \alpha_i + \alpha_{miroir},\qquad \alpha_{miroir} = -\frac{1}{2L}\ln(R_1R_2)$$</div>
+<p>Le gain net vaut $g_{net} = g-\alpha_i-\alpha_{miroir}$. <b>En régime laser établi, le gain net est bloqué à 0 et ne dépend plus du pompage</b> : au-dessus du seuil, toute l'énergie de pompage supplémentaire part en photons stimulés.</p>
+<p>Pour une diode laser, la caractéristique $P(I)$ est presque nulle sous le <b>courant de seuil</b> $I_{th}$ (émission spontanée), puis linéaire au-dessus (émission stimulée). On trouve $I_{th}$ à l'intersection des 2 tangentes (TP4).</p>
+
+<h2>Condition de phase : modes longitudinaux</h2>
+<p>L'onde doit se retrouver en phase avec elle-même après un aller-retour : $2nL = m\lambda$ avec $m$ entier. On obtient ainsi un <b>peigne</b> de fréquences, espacées de l'<b>intervalle spectral libre</b> (ISL) :</p>
+<div class="f">$$ISL_\nu = \frac{c}{2nL} = \frac{1}{\tau_{AR}}\qquad\qquad ISL_\lambda = \frac{\lambda^2}{2nL}\qquad\qquad \tau_{AR}=\frac{2nL}{c}$$</div>
+<p>On obtient $ISL_\lambda$ à partir de $ISL_\nu$ par calcul différentiel : $\nu = c/\lambda \Rightarrow |d\nu| = \dfrac{c}{\lambda^2}|d\lambda|$.</p>
+<div class="f">$$\boxed{\;\Delta\lambda = \frac{\lambda^2}{c}\,\Delta\nu\;}\qquad\text{à }1{,}55\,\mu m :\ 1\text{ nm}\leftrightarrow 125\text{ GHz}\ ;\ 1\text{ pm}\leftrightarrow125\text{ MHz}$$</div>
+
+<h2>Fonction d'Airy (TD4)</h2>
+<p>On somme les ondes transmises après $N$ allers-retours (suite géométrique, déphasage $\phi$ par aller-retour). Avec $t_{12} = \frac{2n_1}{n_1+n_2}$ et $r_{12} = \frac{n_1-n_2}{n_1+n_2}$ :</p>
+<div class="f">$$E_T = E_i\,t_{12}t_{21}\frac{e^{i\phi/2}}{1-r_{21}^2e^{i\phi}}\qquad\Rightarrow\qquad \frac{I_t}{I_i} = \frac{1}{1+\dfrac{4R}{(1-R)^2}\sin^2\!\left(\dfrac{\phi}{2}\right)} = \frac{1}{1+\dfrac{4R}{(1-R)^2}\sin^2\!\left(\dfrac{\pi\nu}{ISL_\nu}\right)}$$</div>
+<ul><li><b>Maximum</b> ($I_t=I_i$) pour $\phi = 2m\pi$ : interférences constructives, soit $2n_2L = m\lambda$.</li>
+<li><b>Minimum</b> pour $\phi = (2m+1)\pi$.</li>
+<li>Plus $R$ est grand, plus les pics sont <b>fins</b>. À $R = 1\%$ on obtient une modulation quasi plate, à $R = 99\%$ des pics très étroits.</li></ul>
+<figure class="fig"><svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk" font-size="12" fill="#8d96b2">
+<path d="M30 150 H540" stroke="#262e47"/>
+<path d="M30 150 Q285 -40 540 150" fill="#ffb54714" stroke="#ffb547" stroke-dasharray="5 4"/>
+<g stroke="#a78bfa" stroke-width="2.5">${[...Array(12)].map((_, k) => { const x = 50 + k*42, h = 150 - 130*Math.exp(-(((x-285)/150)**2)); return '<path d="M'+x+' 150 V'+h.toFixed(0)+'"/>'; }).join('')}</g>
+<path d="M260 40 H302" stroke="#e8ebf4" marker-start="url(#a2)" marker-end="url(#a2)"/><text x="262" y="34" fill="#e8ebf4">ISL</text>
+<text x="420" y="45" fill="#ffb547">courbe de gain</text>
+<defs><marker id="a2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8ebf4"/></marker></defs></svg>
+<figcaption>Les modes qui oscillent sont ceux du peigne Fabry-Pérot (espacés de l'ISL) situés sous la courbe de gain, et dont le gain dépasse les pertes.</figcaption></figure>
+
+<h2>Finesse, durée de vie du photon, largeur de raie</h2>
+<div class="f">$$F = \frac{ISL_\nu}{\Delta\nu} \approx \frac{\pi\sqrt R}{1-R}\qquad \tau_{ph} = \frac{1}{v\,\alpha_{FP}} = \frac{n}{c}\frac{-L}{\ln R}\approx \tau_{AR}\frac{F}{2\pi}\qquad \Delta\nu = \frac{1}{2\pi\tau_{ph}}\qquad Q = \frac{\nu}{\Delta\nu}$$</div>
+<p>Formule exacte de la finesse : $F = \dfrac{\pi}{2\arcsin\left(\frac{1-R}{2\sqrt R}\right)}$, qui devient $\dfrac{\pi\sqrt R}{1-R}$ pour $R$ proche de 1 (car $\arcsin x\approx x$).</p>
+<p><b>Interprétation</b> : plus les pertes aux miroirs sont fortes, moins le photon reste longtemps dans la cavité, et plus la raie est large (relation temps-fréquence).</p>
+<div class="box tip"><b>Résultat clé du TD4</b>Une cavité de diode laser classique ($L = 120\,\mu$m, $R = 30\%$) et une micro-cavité de type VCSEL ($L = 1\,\mu$m, $R = 99\%$) ont la <b>même durée de vie du photon</b> ($\tau_{ph}\approx 1{,}1$ ps), donc le même $\Delta\nu\approx 140$ GHz et le même $Q\approx 1400$. Ce qui compte, c'est le produit des pertes par la longueur ($\alpha_{FP}\approx 100\ \text{cm}^{-1}$ dans les deux cas).</div>
+<div class="box exam"><b>QCM 2025 n°6</b>Une cavité froide a une largeur à mi-hauteur de 50 GHz. Alors $\tau_{ph} = 1/(2\pi\cdot 50\cdot10^9) \approx$ <b>3 ps</b>.</div>
+
+<h2>Cavité froide vs cavité active</h2>
+<p>Le calcul précédent donne la largeur de raie de la <b>cavité froide</b>, c'est-à-dire sans milieu à gain : il ignore l'émission spontanée, l'émission stimulée et l'absorption. Avec le gain (<b>cavité active</b>), la raie s'affine considérablement (formule de type Schawlow-Townes) :</p>
+<div class="f">$$\Delta\nu_L \propto \frac{h\nu}{P}\,(\Delta\nu)^2$$</div>
+<p>Application TD4 : $P = 7$ mW, $\lambda = 1{,}55\,\mu$m, $L = 120\,\mu$m. On trouve $\Delta\nu_L \approx 0{,}35$ MHz, soit $\Delta\lambda_L\approx 3\cdot10^{-3}$ pm.</p>
+<div class="box tip"><b>Les 2 conclusions attendues</b>① La raie de la cavité active est <b>des millions de fois plus fine</b> que celle de la cavité froide (MHz au lieu de centaines de GHz) : c'est l'effet de l'émission stimulée. ② $\Delta\nu_L \propto 1/P$ : <b>plus la puissance émise est grande, plus la raie est fine</b>. Une cavité plus longue ou des miroirs plus réfléchissants (donc $\Delta\nu$ plus petit) l'affinent aussi.</div>
+<div class="box exam"><b>Ordres de grandeur à connaître</b>Diode laser télécom : $\Delta\nu$ de quelques centaines de kHz à quelques MHz, soit <b>quelques millièmes à centièmes de pm</b>. Un spectromètre à réseau a une résolution d'environ 0,1 nm : il y a <b>3 à 4 ordres de grandeur</b> d'écart.</div>
+
+<h2>TD1 : diode Eagleyard à cavité étendue (740 nm)</h2>
+<p>Données : $L = 1500\,\mu$m, $n = 3{,}5$, $R = 30\%$ (diode sans traitement antireflet).</p>
+<table><tr><th>$\tau_{AR}$</th><th>$F$</th><th>$\tau_{ph}$</th><th>$\Delta\nu$</th><th>$\Delta\lambda$</th></tr>
+<tr><td>35 ps</td><td>2,46</td><td>13,7 ps</td><td>11,6 GHz</td><td>≈ 21 pm</td></tr></table>
+`},
+
+{ id:'gauss', icon:'🟢', color:'#35f0a0', title:'Faisceaux gaussiens', src:'Cours §1.3 · TD2 · TP2 · Annale 2025 (II & IV)', html: String.raw`
+<h2>D'où vient le faisceau gaussien ?</h2>
+<p>L'équation de Helmholtz $\Delta E + k^2E = 0$ (avec $k=\omega/v=2\pi/\lambda$) admet comme solutions l'onde plane $e^{-ikz}$ et l'onde sphérique $\frac{A}{r}e^{-ikr}$. Dans l'<b>approximation paraxiale</b>, on cherche $E = \psi(x,y,z)\,e^{-ikz}$, avec $\psi$ lentement variable. La solution fondamentale est l'<b>onde sphérique gaussienne</b>, qui correspond au mode TEM₀₀ des cavités laser.</p>
+<div class="f">$$I(r,z) = I_0\exp\!\left(-\frac{2r^2}{w^2(z)}\right)\qquad r=\sqrt{x^2+y^2}$$</div>
+<p>$w$ (le « waist », par abus de langage) est le rayon à $1/e^2$ en intensité, soit 13,5 % du maximum (ou $1/e$ en champ). Le lien avec l'écart-type est $w = 2\sigma$.</p>
+
+<h2>Propagation : w(z), R(z), z_R, θ</h2>
+<div class="f">$$w(z) = w_0\sqrt{1+\left(\frac{z}{z_R}\right)^2}\qquad R(z) = z\left[1+\left(\frac{z_R}{z}\right)^2\right]\qquad z_R = \frac{\pi w_0^2}{\lambda}$$</div>
+<div class="f">$$\theta \approx \tan\theta = \lim_{z\to\infty}\frac{w}{z} = \frac{w_0}{z_R} = \frac{\lambda}{\pi w_0}\qquad(\text{demi-angle de divergence})$$</div>
+<figure class="fig"><svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk" font-size="12" fill="#8d96b2">
+<path d="M20 95 H540" stroke="#262e47" stroke-dasharray="3 3"/>
+<path d="${(()=>{let u='',d='';for(let x=20;x<=540;x+=8){const z=(x-280)/90,w=22*Math.sqrt(1+z*z);u+=(x===20?'M':'L')+x+' '+(95-w).toFixed(1)+' ';d+=(x===20?'M':'L')+x+' '+(95+w).toFixed(1)+' ';}return u+d;})()}" fill="none" stroke="#35f0a0" stroke-width="2.2"/>
+<path d="M280 95 L540 ${(95-22*260/90).toFixed(0)} M280 95 L540 ${(95+22*260/90).toFixed(0)}" stroke="#35f0a066" stroke-dasharray="5 4"/>
+<path d="M280 95 V73" stroke="#ff3b5c" stroke-width="2"/><text x="286" y="86" fill="#ff3b5c">w₀</text>
+<path d="M280 172 H370" stroke="#e8ebf4"/><text x="315" y="186" fill="#e8ebf4">z_R</text><path d="M370 165 V179 M280 165 V179" stroke="#e8ebf4"/>
+<text x="470" y="22" fill="#35f0a0">θ = λ/πw₀</text><text x="40" y="22">champ proche |z| &lt; z_R · champ lointain |z| ≫ z_R</text></svg>
+<figcaption>Le faisceau garde une taille presque constante sur ±z_R (où w = √2·w₀), puis diverge linéairement avec un demi-angle θ.</figcaption></figure>
+<ul><li>En $z = 0$ : $w = w_0$ (minimum) et $R = \infty$, le front d'onde est <b>plan</b>.</li>
+<li>En $z = z_R$ : $w = \sqrt2\,w_0$ et $R$ est minimal ($R = 2z_R$).</li>
+<li>Pour $z\gg z_R$ : $w \approx w_0 z/z_R$ et $R\approx z$, on retrouve une onde sphérique.</li>
+<li>$z_R$ sépare le <b>champ proche</b> du <b>champ lointain</b>.</li></ul>
+<div class="box trap"><b>Origine physique de la divergence (Annale 2024 Q9)</b>C'est la <b>diffraction</b>. La lumière est une onde, et tout faisceau de taille transverse finie ($w_0$) diverge forcément, avec $\theta\propto\lambda/w_0$. L'optique géométrique ne peut pas l'expliquer. Plus le faisceau est fin, plus il diverge : une diode laser, avec son guide d'onde de l'ordre du µm, donne un faisceau très divergent et elliptique (60°×30°).</div>
+
+<h2>Transformation par une lentille</h2>
+<p>Un faisceau gaussien reste gaussien après une lentille. Si le waist objet est au foyer objet, le waist image est au foyer image :</p>
+<div class="f">$$\boxed{w_1 = \frac{\lambda f}{\pi w_0}}\quad\text{(donnée au DS)}\qquad\Longleftrightarrow\qquad w_1 = f\,\theta_0$$</div>
+<ul><li><b>Collimation</b> : une courte focale placée devant une source très divergente donne un $w_1$ grand et un $\theta_1$ petit.</li>
+<li><b>Focalisation</b> : une lentille de focale $f_2$ sur un faisceau collimaté $w_1$ donne $w_2 = \lambda f_2/(\pi w_1)$, d'où $\dfrac{w_2}{w_0}=\dfrac{f_2}{f_1}$.</li></ul>
+<div class="f">$$\textbf{Invariant optique : }\ \theta_0w_0 = \theta_1w_1 = \theta_2w_2 = \frac{M^2\lambda}{\pi}$$</div>
+<div class="box exam"><b>Invariant optique (Annale 2024 Q10)</b>Le produit $w\theta$ (<i>Beam Parameter Product</i>) se conserve à travers un système optique parfait : on ne peut pas à la fois réduire la taille et la divergence. On le mesure en relevant le profil $w(z)$ avec une caméra, après collimation puis après focalisation (méthode à 2 lentilles du TP2). On ajuste ensuite la courbe théorique pour obtenir $w_i$ et $M^2$.</div>
+
+<h2>Faisceau réel : facteur M²</h2>
+<div class="f">$$w(z) = w_i\sqrt{1+\left(\frac{M^2\lambda z}{\pi w_i^2}\right)^2}\qquad z_R=\frac{\pi w_i^2}{M^2\lambda}\qquad \theta = \frac{M^2\lambda}{\pi w_i}$$</div>
+<p>On remplace $\lambda$ par $M^2\lambda$. Pour un gaussien parfait, $M^2 = 1$. Pour les diodes (VCSEL) du TP, on mesure $M^2\approx 1{,}1$ à $1{,}2$. L'indice $i$ vaut 0 en sortie de cavité, 1 après collimation et 2 après focalisation. L'origine $z=0$ est toujours prise au pincement du faisceau.</p>
+<p>Au TP2 (VCSEL à 850 nm, lentille asphérique $f = 3{,}1$ mm, puis lentille $f = 125$ mm), on trace $w(z)/w_1$ en fonction de $z$ pour comparer à l'asymptote. Si on rapproche la source de la lentille de 20 µm, le faisceau n'est plus collimaté : il diverge davantage.</p>
+
+<h2>Applications numériques classiques</h2>
+<table><tr><th>Situation</th><th>Calcul</th><th>Résultat</th></tr>
+<tr><td>QCM 2025-2 : λ = 850 nm, θ = 3·10⁻² °</td><td>$w=\lambda/(\pi\theta)$ avec θ en <b>radians</b> (5,24·10⁻⁴ rad)</td><td>≈ 520 µm</td></tr>
+<tr><td>QCM 2025-3 : He-Ne, w₀ = 0,25 mm, f = 1 cm</td><td>$w_1 = \lambda f/(\pi w_0)$</td><td>≈ 8 µm</td></tr>
+<tr><td>TD2 : He-Ne, w₀ = 1 mm, f₁ = 50 cm</td><td>$w_1$ ; $z_R = \pi w_0^2/\lambda$</td><td>0,101 mm ; z_R ≈ 4,96 m</td></tr></table>
+<div class="box trap"><b>Pièges fréquents</b>Convertir les angles en radians. Distinguer demi-angle et angle total (Thorlabs donne la divergence en <i>angle total</i>, par exemple 1,7 mrad). Distinguer rayon et diamètre (Thorlabs donne un diamètre de faisceau de 0,48 mm, donc $w = 0{,}24$ mm).</div>
+
+<h2>Filtrage spatial (Annale 2025 IV)</h2>
+<p>On place un trou (diaphragme) de rayon $a$ au foyer de la lentille de focalisation. La puissance transmise s'obtient en intégrant l'intensité sur le disque ($P = \iint I\,dx\,dy$, en polaire $dS = 2\pi r\,dr$) :</p>
+<div class="f">$$\text{TEM}_{00}:\ T = 1-\exp\!\left(-\frac{2a^2}{w_2^2}\right)\qquad\text{TEM}_{01}/\text{TEM}_{10}:\ T' = 1-\exp\!\left(-\frac{2a^2}{w_2^2}\right)\left[1+\frac{2a^2}{w_2^2}\right]$$</div>
+<p>Pour les modes d'ordre supérieur (Hermite-Gauss TEM$_{mn}$ en géométrie rectangulaire, Laguerre-Gauss en géométrie circulaire), l'énergie est plus éloignée de l'axe : le trou les coupe davantage. On a toujours $T' \lt  T$, et le trou « nettoie » le faisceau en ne gardant que le mode fondamental.</p>
+
+<h2>Sécurité laser : MPE & NOHD (Annale 2025 II)</h2>
+<ul><li><b>MPE</b> (<i>Maximal Permissible Exposure</i>) : environ 2,55 mW/cm² pour un laser visible continu (ANSI Z136.1).</li>
+<li><b>NOHD</b> (<i>Nominal Ocular Hazard Distance</i>) : distance au-delà de laquelle l'éclairement passe sous la MPE. Avec $D_0$ le diamètre en sortie et $\Theta$ la divergence en angle total, le diamètre vaut $D(z) = D_0 + \Theta z$. On résout $\dfrac{P}{\pi D^2/4} = MPE$ :</li></ul>
+<div class="f">$$NOHD = \frac{1}{\Theta}\left(\sqrt{\frac{4P}{\pi\,MPE}}-D_0\right)$$</div>
+<p>Pour le He-Ne Thorlabs (0,8 mW ; D₀ = 0,48 mm ; Θ = 1,7 mrad), on trouve $I\approx0{,}44$ W/cm² en sortie, soit environ 170 fois la MPE : c'est dangereux. Le NOHD vaut ≈ 3,4 m.</p>
+<div class="box trap"><b>Consigne de TP</b>Ne jamais regarder le faisceau directement. On l'observe par réflexion ou sur une carte de visualisation IR, avec l'œil à au moins 20 cm.</div>
+`},
+
+{ id:'reseau', icon:'🟡', color:'#ffb547', title:'Réseaux de diffraction & laser accordable', src:'Préambule poly §0.4 · TD3 · TP3 · Annale 2024 (Q1, Q2) · QCM 2025-7', html: String.raw`
+<h2>Formule des réseaux</h2>
+<p>Un réseau est une série de traits périodiques de pas $a$, avec $n = 1/a$ traits par mm. Chaque trait réémet la lumière, et les ondes interfèrent constructivement si la différence de marche vaut $k\lambda$.</p>
+<div class="f">$$\sin\alpha + \sin\beta_k = \frac{k\lambda}{a} = k\,n\,\lambda$$</div>
+<p>Ici $\alpha$ est l'angle d'incidence et $\beta_k$ l'angle diffracté dans l'ordre $k$, tous deux mesurés par rapport à la normale. Les angles sont orientés dans le sens anti-horaire. Si les faisceaux sont de part et d'autre de la normale, $k$ et $\beta$ sont négatifs.</p>
+<div class="f">$$\text{Ordres observables : }\ \frac{\sin\alpha-1}{n\lambda} \lt  k \lt  \frac{\sin\alpha+1}{n\lambda}\qquad(\text{car } -1\lt \sin\beta_k\lt 1)$$</div>
+<p>Exemple du poly : 1200 tr/mm, α = 20°, λ = 500 nm donnent $-1{,}09\lt k\lt 2{,}2$, soit $k\in\{-1, 0, 1, 2\}$.</p>
+<ul><li>L'<b>ordre 0</b> correspond à la réflexion spéculaire : il n'est pas dispersif, toutes les λ partent dans la même direction.</li>
+<li>Les <b>ordres ±1, ±2…</b> sont dispersifs : l'angle dépend de λ. C'est la propriété utilisée pour la sélection en longueur d'onde (<b>Annale 2024 Q2</b>).</li></ul>
+
+<h2>Blaze & montage de Littrow</h2>
+<p>Un réseau <b>échelette (blazé)</b> a des traits en dents de scie inclinés d'un angle $\theta$, ce qui concentre l'énergie dans un ordre donné au lieu de l'ordre 0. On distingue deux normales : la normale à la <b>facette</b> et la normale à la <b>surface</b>.</p>
+<p><b>Littrow</b> : le faisceau diffracté repart exactement vers la source ($\alpha = \beta$) :</p>
+<div class="f">$$2\sin\theta = k\,n\,\lambda$$</div>
+<p>Par exemple, 1200 tr/mm avec θ = 26,73° donnent une efficacité optimale à 750 nm dans l'ordre 1 et à 375 nm dans l'ordre 2.</p>
+<figure class="fig"><svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk" font-size="12" fill="#8d96b2">
+<path d="M90 20 ${[...Array(9)].map((_, k)=>'L110 '+(30+k*18)+' L90 '+(38+k*18)).join(' ')}" fill="none" stroke="#cfd6ea" stroke-width="1.5"/>
+<path d="M100 100 H540" stroke="#262e47" stroke-dasharray="3 3"/><text x="470" y="95">normale</text>
+<path d="M540 60 L100 100" stroke="#ff3b5c" stroke-width="2.5"/><text x="470" y="52" fill="#ff3b5c">incident (α)</text>
+<path d="M100 100 L540 140" stroke="#e8ebf4" stroke-width="1.5" stroke-dasharray="6 3"/><text x="440" y="158" fill="#e8ebf4">ordre 0 (spéculaire → sortie)</text>
+<path d="M100 100 L540 62" stroke="#ffb547" stroke-width="1.6"/><text x="300" y="70" fill="#ffb547">ordre 1 renvoyé vers la diode (Littrow)</text></svg>
+<figcaption>Laser à cavité étendue en configuration Littrow : l'ordre 1 se superpose au faisceau incident et assure la rétroaction, tandis que l'ordre 0 sert de sortie.</figcaption></figure>
+
+<h2>TD3 : configuration à l'ordre 0 vs à l'ordre 1</h2>
+<p>Données : λ = 700 nm, n = 600 tr/mm, d'où $n\lambda = 0{,}42$.</p>
+<table><tr><th></th><th>Ordre 0 (α = 0, incidence sur la normale à la surface)</th><th>Ordre 1 (incidence sur la normale à la facette, Littrow)</th></tr>
+<tr><td>Ordres</td><td>k = −2, −1, 0, 1, 2</td><td>α = 12,1° ; k = −1, 0, 1, 2</td></tr>
+<tr><td>Angles</td><td>β₀ = 0° ; β±₁ = ±24,8° ; β±₂ = ±57,1°</td><td>β₁ = +12,1° (retour) ; β₀ = −12,1° ; β₋₁ = −39,1° ; β₂ = +39,1°</td></tr>
+<tr><td>Bilan</td><td>L'ordre 0 renvoyé dans la diode = simple miroir, <b>aucune sélection de λ</b></td><td>L'ordre 1 renvoyé dans la diode est <b>sélectif en λ</b> : en tournant le réseau, on accorde le laser. L'ordre 0 sert de faisceau de sortie.</td></tr></table>
+<div class="box exam"><b>QCM 2025 n°7</b>Pour un laser accordable, on ferme la cavité sur <b>l'ordre −1 ou +1</b>. Un miroir métallique qu'on ferait pivoter ne sélectionne aucune longueur d'onde.</div>
+
+<h2>Laser à cavité étendue (TP3)</h2>
+<p>Ses éléments sont : une diode laser avec un <b>traitement antireflet</b> sur sa face intra-cavité (avec $R\approx3\cdot10^{-4}$ à $10^{-3}$, elle devient une SLED, simple amplificateur), une lentille de collimation, et un réseau qui ferme la cavité.</p>
+<ul><li>Le rôle de l'<b>antireflet</b> est de supprimer la cavité propre de la diode, pour ne garder que le milieu à gain. Une résonance résiduelle entrerait en compétition avec la cavité étendue.</li>
+<li>Avantages : raie plus fine (cavité plus longue, donc $\tau_{ph}$ plus grand), fonctionnement monomode, accordabilité sur toute la bande de gain.</li>
+<li>La λ émise doit vérifier <b>simultanément</b> la sélection par le réseau ET la condition Fabry-Pérot $2L_{opt} = m_{FP}\lambda$.</li>
+<li>Si on tourne seulement le réseau ($L_{opt}$ constante), on obtient des <b>sauts de modes</b>. Pour un accord continu, il faut tourner ET translater le réseau (Littrow à pivot distant : $m_{FP} = d/\Lambda$ = constante).</li>
+<li>Le laser est très sensible à la mécanique : une translation de λ/2, soit environ 500 nm, suffit à provoquer un saut de mode.</li></ul>
+<div class="box exam"><b>Annale 2024 Q1 : pourquoi l'accordabilité paraît continue au TP ?</b>La cavité étendue mesure quelques cm, donc $ISL_\lambda = \lambda^2/(2nL)$ vaut quelques pm (≈ 5 pm pour L = 5 cm à 740 nm). C'est bien plus petit que la résolution du spectromètre (0,28 nm). Les sauts de mode existent, mais <b>l'instrument ne peut pas les résoudre</b>.</div>
+<p>Au TP3, le réseau a 1200 tr/mm et un blaze de 26,73° (à 750 nm). En incidence normale à 740 nm : k = −1, 0, 1 et β₁ ≈ 62,6°. L'angle de Littrow vaut ≈ 26,4°, très proche du blaze.</p>
+`},
+
+{ id:'fibre', icon:'🔵', color:'#4cc9f0', title:'Fibres optiques & réseaux de Bragg', src:'Cours §2 · Préambule poly §0.1–0.2 · TP1 · TD2.2 · QCM 2025-8', html: String.raw`
+<h2>Approche géométrique : ouverture numérique</h2>
+<p>Une fibre est formée d'un cœur d'indice $n_c$ entouré d'une gaine d'indice $n_g$, avec $n_c \gt  n_g$. La lumière est guidée par <b>réflexion totale</b> à l'interface. Seuls les rayons qui entrent dans le <b>cône d'acceptance</b> sont guidés.</p>
+<div class="f">$$ON = n_0\sin\theta_{max} = \sqrt{n_c^2-n_g^2}\approx n_c\sqrt{2\Delta}\qquad(\theta_{max}\approx 8^\circ \text{ pour une fibre télécom})$$</div>
+<figure class="fig"><svg viewBox="0 0 560 140" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk" font-size="12" fill="#8d96b2">
+<rect x="80" y="30" width="460" height="80" fill="#4cc9f010" stroke="#4cc9f0"/><rect x="80" y="52" width="460" height="36" fill="#4cc9f022"/>
+<text x="500" y="47">gaine n_g</text><text x="500" y="74" fill="#e8ebf4">cœur n_c</text>
+<path d="M10 40 L80 70 L160 52 L240 88 L320 52 L400 88 L480 52 L540 79" fill="none" stroke="#ff3b5c" stroke-width="2"/>
+<path d="M10 70 H80" stroke="#262e47" stroke-dasharray="3 3"/><text x="20" y="30" fill="#ff3b5c">θ ≤ θ_max</text></svg>
+<figcaption>Guidage par réflexions totales successives. Ce modèle géométrique n'a de sens que pour les fibres multimodes (cœur ≫ λ). Pour les fibres monomodes, il faut les équations de Maxwell.</figcaption></figure>
+
+<h2>Approche ondulatoire : modes & indice effectif</h2>
+<p>La résolution de l'équation de propagation donne des solutions appelées <b>modes</b> : TE, TM, TEM et hybrides EH/HE dans un guide circulaire. Dans le cœur, ce sont des fonctions oscillantes amorties (cos en guide plan, Bessel $J$ en fibre). Dans la gaine, ce sont des exponentielles décroissantes (Bessel modifiées $K$ en fibre).</p>
+<div class="f">$$n_{eff} = \frac{\beta}{k_0}\qquad\text{Mode guidé : } n_g \lt  n_{eff} \lt  n_c\qquad(n_{eff}\lt n_g : \text{mode radiatif})$$</div>
+<ul><li>Si le cœur est plus <b>large</b> (a ↑), le mode est mieux confiné dans le cœur et $n_{eff}$ se rapproche de $n_c$.</li>
+<li>Si la longueur d'onde est plus <b>courte</b> (λ ↓), le confinement augmente et $n_{eff}$ augmente aussi.</li></ul>
+
+<h2>Fréquence normalisée V : monomode ou multimode ?</h2>
+<div class="f">$$V = \frac{2\pi a}{\lambda}\,ON = \frac{2\pi a}{\lambda}\sqrt{n_c^2-n_g^2}\qquad \textbf{monomode si } V\lt 2{,}405\qquad N_{modes}\approx\frac{V^2}{2}\ (V\text{ grand})$$</div>
+<table><tr><th>Paramètre qui augmente</th><th>Effet sur V</th><th>Nombre de modes</th></tr>
+<tr><td>$n_1$ (cœur)</td><td>↑</td><td>↑</td></tr><tr><td>$n_2$ (gaine)</td><td>↓</td><td>↓</td></tr>
+<tr><td>$2a$ (diamètre de cœur)</td><td>↑</td><td>↑</td></tr><tr><td>$\lambda_0$</td><td>↓</td><td>↓</td></tr></table>
+<p>Application : SMF28, ON = 0,14, λ = 1,55 µm. La condition $V\lt 2{,}405$ donne $2a\lt 8{,}5\,\mu$m (cœur réel ≈ 8 à 9 µm).</p>
+<div class="box exam"><b>QCM 2025 n°8 : lecture de l'abaque</b>ON = 0,14, a = 4 µm, λ = 1 µm : $V = 0{,}14\times2\pi\times4/1 \approx 3{,}52$. Sur l'abaque, les modes qui existent pour $V = 3{,}52$ sont HE₁₁ (sans coupure), puis TE₀₁, TM₀₁ et HE₂₁ (coupure à 2,405). Les modes suivants n'apparaissent qu'à partir de 3,83. Réponse : <b>4 modes</b>.</div>
+
+<h2>Atténuation</h2>
+<div class="f">$$\alpha_{dB/km} = -\frac{10}{L}\log\frac{P(L)}{P(0)}\qquad P_{dBm} = 10\log\frac{P}{1\text{ mW}}$$</div>
+<p>Dans la silice, le minimum d'atténuation est à <b>1,55 µm</b> (≈ 0,2 dB/km, proche de la limite de 0,18 dB/km due à la diffusion Rayleigh). C'est pour cela qu'on développe des sources télécom à 1,55 µm, et qu'on peut transmettre sur plus de 100 km sans répéteur.</p>
+<p>La <b>dispersion intermodale</b>, qui n'existe que dans les fibres multimodes, élargit les impulsions. On la réduit avec une fibre à gradient d'indice. La dispersion chromatique vient surtout de $n(\lambda)$.</p>
+
+<h2>Réseau de Bragg fibré (FBG)</h2>
+<p>C'est une modulation <b>périodique</b> de l'indice du cœur, de pas $\Lambda$, photo-inscrite par UV (244 nm, ou 488 nm par absorption à 2 photons). Elle couple le mode aller au mode retour lorsque $\beta_i+\beta_j = 2\pi/\Lambda$, ce qui donne :</p>
+<div class="f">$$\lambda_B = 2\,n_{e}\,\Lambda$$</div>
+<p>Le réseau se comporte comme un <b>miroir pour une bande très fine</b> autour de $\lambda_B$ (environ 0,2 nm de large) et reste transparent pour les autres longueurs d'onde. Avec une source large bande (SLED), on observe un <b>pic en réflexion</b> et un <b>creux en transmission</b>.</p>
+<div class="box exam"><b>Annale 2024 Q8 : propriétés & applications</b>Un FBG est un filtre réflecteur très sélectif, centré sur $\lambda_B = 2n_e\Lambda$, insensible aux perturbations électromagnétiques et multiplexable (plusieurs réseaux sur une même fibre). Il sert de <b>capteur</b> de température, d'allongement ou de pression (BTP, surveillance d'ouvrages, aéronautique), de filtre télécom (WDM), ou de miroir de laser à fibre.</div>
+
+<h2>Le FBG comme transducteur (TP1)</h2>
+<div class="f">$$\frac{\Delta\lambda_B}{\lambda_B} = a\,\Delta T + b\,\varepsilon + c\,\Delta P$$</div>
+<ul><li><b>Température</b> : $a = \alpha_{dil} + \frac1n\frac{dn}{dT}\approx 7{,}8\cdot10^{-6}$ /°C. L'essentiel vient de l'effet thermo-optique (dilatation ≈ 5·10⁻⁷/°C). À 1,55 µm, cela donne environ <b>12 pm/°C</b>.</li>
+<li><b>Allongement</b> ($\varepsilon = \Delta L/L$) : $b = 1-p_e\approx 0{,}78$, avec $p_e\approx0{,}22$ la constante photo-élastique, calculée à partir des coefficients de Pockels $p_{11}\approx0{,}113$ et $p_{12}\approx0{,}252$. Cela donne environ 1,2 pm/µε. En TP, on ne dépasse pas ε = 0,5 %.</li>
+<li>Données mécaniques de la silice : module d'Young $E\approx70$ GPa, coefficient de Poisson $\nu\approx0{,}17$. La loi de Hooke 3D s'écrit $E\varepsilon_i = \sigma_i-\nu(\sigma_j+\sigma_k)$.</li>
+<li>Sonde PT100 : $R_T = R_0(1+3{,}85\cdot10^{-3}\,T)$.</li></ul>
+
+<h2>Couplage laser / fibre (TD2.2, mode matching)</h2>
+<p>Le rendement de couplage est donné par l'intégrale de recouvrement entre le champ du laser $E_{2L}$ et celui de la fibre $E_F$ :</p>
+<div class="f">$$\eta = \frac{\left|\iint E_{2L}E_F\,dx\,dy\right|^2}{\iint|E_{2L}|^2dx\,dy\iint|E_F|^2dx\,dy}\ \xrightarrow{\text{fronts plans}}\ \eta = \frac{4\,w_F^2\,w_{2x}w_{2y}}{(w_F^2+w_{2x}^2)(w_F^2+w_{2y}^2)}$$</div>
+<p>Le mode de la diode est <b>elliptique</b>, celui de la fibre circulaire ($w_F = 5{,}2\,\mu$m). Avec θx = 25°, θy = 30° (demi-angles), λ = 1550 nm et f₁ = 5 mm, l'optimum est vers <b>f₂ ≈ 25 mm</b>, avec η ≈ 99 %. Un couplage direct (<i>butt coupling</i>) ne donne que 5 à 20 %. Le simulateur « couplage » permet de le vérifier.</p>
+`},
+
+{ id:'mesure', icon:'🟠', color:'#ff8a3d', title:'Mesures : spectromètre, photodiode, battement', src:'Préambule poly §0.3–0.4 · TD1 · TP1 · TP4 · Annale 2024 (Q3, Q4, Q7)', html: String.raw`
+<h2>Spectromètre à réseau</h2>
+<p>La lumière arrive par une fibre, puis un miroir sphérique la collime sur un réseau plan. Un second miroir focalise la lumière diffractée sur une <b>barrette CCD</b> (2048 pixels). Le signal est converti par un CAN 12 bits (valeurs de 0 à 4095), et une loi d'étalonnage fait correspondre chaque pixel à une longueur d'onde.</p>
+<p>La résolution vaut environ <b>0,1 nm</b> (StellarNet LHR) à 0,2–0,28 nm selon les modèles. Avant de mesurer, on enregistre le bruit de fond, source éteinte (« Save dark spectrum »).</p>
+<div class="box trap"><b>Fonction d'appareil (TD1, Annale 2024 Q3, QCM 2025-4)</b>La raie d'un laser (de l'ordre du MHz, soit 10⁻³ à 10⁻² pm) est <b>beaucoup plus fine</b> que la résolution du spectromètre (0,1 nm). L'appareil affiche donc <b>sa propre réponse impulsionnelle</b> (une gaussienne d'environ 0,1 à 0,4 nm), et non la raie réelle du laser. Au contraire, pour une SLED large bande (dizaines de nm), le spectre affiché est bien le spectre réel.</div>
+
+<h2>Gaussienne : σ, FWHM, calibrage</h2>
+<div class="f">$$I(\lambda) = I_{max}\exp\!\left[-\frac{(\lambda-\lambda_0)^2}{2\sigma^2}\right]\qquad FWHM = 2\sqrt{2\ln2}\;\sigma\approx 2{,}355\,\sigma$$</div>
+<ul><li>La demi-largeur à 13,5 % du maximum ($1/e^2$) vaut $2\sigma$. C'est une lecture rapide sur le graphe.</li>
+<li><b>Calibrage par une photodiode</b> : on mesure la puissance totale $P$, puis on utilise $\int I\,d\lambda = P$ :</li></ul>
+<div class="f">$$\int_{-\infty}^{+\infty}e^{-\frac{(x-x_0)^2}{2\sigma^2}}dx = \sigma\sqrt{2\pi}\quad\Rightarrow\quad I_{max} = \frac{P}{\sigma\sqrt{2\pi}}\ \ [\mu W/nm]$$</div>
+<p>$I_{max}$ est une <b>densité spectrale de puissance</b>. Au TD1, P = 1 mW et σ ≈ 0,17 nm (lecture graphique), d'où FWHM ≈ 0,4 nm et $I_{max}$ ≈ 2,3 mW/nm.</p>
+<div class="box exam"><b>Annale 2024 Q7 : pourquoi ajouter une photodiode ?</b>Le spectromètre donne une forme spectrale en <b>unités arbitraires</b> (coups de CAN). La photodiode mesure la <b>puissance absolue</b>, ce qui permet de calibrer le spectre en densité spectrale (µW/nm). Elle sert aussi à tracer $P(I)$, à mesurer les pertes d'insertion, etc.</div>
+
+<h2>Photodiode : sensibilité & rendement</h2>
+<div class="f">$$\eta_{ext} = \frac{n_e}{n_{ph}} = T\,\eta_{ab}\,\eta_c\qquad P = n_{ph}\frac{h\nu}{t}\qquad \sigma = \frac IP = \eta_{ext}\frac{q}{h\nu} = \eta_{ext}\,\frac{\lambda[\mu m]}{1{,}24}\ \ [A/W]$$</div>
+<p>Les trois facteurs du rendement sont : $T$, la transmission de l'interface (avec $n_{Si}\approx3{,}45$, $R\approx0{,}3$ sans antireflet) ; $\eta_{ab}$, l'absorption, qui dépend du matériau et de λ (Si dans le visible et le proche IR, InGaAs à 1,55 µm) ; et $\eta_c$, la collecte des porteurs. Pour Si à 0,8 µm avec η = 99 %, on obtient σ ≈ 0,64 A/W.</p>
+<ul><li><b>Jonction P⁺N⁻</b> : très sensible, mais lente, car les porteurs minoritaires de la zone de diffusion sont collectés lentement.</li>
+<li><b>PIN</b> : une zone intrinsèque, sous champ fort, absorbe les photons, et les porteurs atteignent vite leur vitesse limite. Elle est <b>rapide</b>. Son épaisseur résulte d'un compromis entre sensibilité et temps de transit.</li>
+<li>Une photodiode est une <b>source de courant</b> : il ne faut jamais la charger par une forte impédance, et elle est sensible aux décharges électrostatiques.</li></ul>
+<p><b>Rendement différentiel d'une diode laser (TP4)</b> : $\eta = \dfrac{dP}{dI}\cdot\dfrac{q}{h\nu} = \dfrac{dP}{dI}\cdot\dfrac{\lambda[\mu m]}{1{,}24}$, où dP/dI est la pente en régime stimulé.</p>
+
+<h2>Décibels : dB vs dBm</h2>
+<div class="f">$$P_{dBm} = 10\log\frac{P}{1\,\text{mW}}\ (\text{absolu})\qquad \text{Pertes}_{dB} = -10\log\frac{P_{out}}{P_{in}}\ (\text{relatif})\qquad P = \frac{V_{rms}^2}{R}$$</div>
+<p>Valeurs repères : 0 dBm = 1 mW ; −3 dB correspond à une puissance divisée par 2 (coupleur équilibré) ; −47 dBm = 20 nW. Dans 50 Ω, 1 mW correspond à $V_{rms} = \sqrt{10^{-3}\times50}\approx 224$ mV.</p>
+
+<h2>Mesurer la largeur de raie : battement optique (TP4)</h2>
+<p>Un analyseur de spectre électrique (ASE) monte à quelques GHz, alors qu'une porteuse optique à 1,55 µm a une fréquence de <b>193 THz</b>. Il faut donc <b>transposer</b> le spectre vers les basses fréquences par <b>battement</b>. Un mélange donne $\cos A\cos B = \tfrac12[\cos(A+B)+\cos(A-B)]$, et la photodiode ne « voit » que la différence $A-B$.</p>
+<ul><li><b>Méthode auto-hétérodyne retardée</b> (Okoshi, années 1980) : on fait battre le laser avec une version de lui-même retardée par 25 km de fibre, dans un interféromètre de type Michelson/Mach-Zehnder à coupleurs : $E_{tot}(t) = E(t)+\gamma E(t+\tau_0)$.</li>
+<li>Il faut un retard $\tau_0$ <b>grand devant le temps de cohérence</b> $\tau_c$, pour que les deux champs soient décorrélés. Si le retard est trop faible, la mesure est limitée par la RBW de l'analyseur.</li>
+<li>Un <b>modulateur acousto-optique à 80 MHz</b> décale une voie, ce qui centre le battement sur 80 MHz, loin du bruit électronique des basses fréquences.</li>
+<li>L'autocorrélation vaut $\Gamma_I(\tau) = e^{-a|\tau|}$. Sa transformée de Fourier est une <b>Lorentzienne</b> : $A(f) = \dfrac{A_{max}}{1+(f/f_0)^2}$.</li></ul>
+<div class="box trap"><b>Le facteur 2</b>Le spectre de battement est le produit de convolution du laser par lui-même. La largeur à −3 dB mesurée vaut donc <b>2 fois</b> la largeur de raie (FWHM) du laser : il faut diviser le résultat par 2.</div>
+<p>Réglages de l'ASE : FREQ CENTER et SPAN (fenêtre d'analyse), RBW (largeur du filtre FI, à −3 dB, par exemple 100 kHz), VBW (filtre vidéo, par exemple 100 Hz) et SWEEP time. Une combinaison incohérente de ces réglages fait afficher « UNCAL ».</p>
+<div class="box exam"><b>Annale 2024 Q4 : principe & ordre de grandeur</b>On mesure par battement optique auto-hétérodyne, avec une fibre de retard et un analyseur de spectre électrique. Pour une diode télécom, on trouve quelques MHz en fréquence, soit environ 10⁻³ à 10⁻² pm en longueur d'onde.</div>
+`},
+
+{ id:'interf', icon:'🩷', color:'#f472b6', title:'Interférences : vélocimétrie & modulateur', src:'TD5 · TP5 · Annale 2024 (exercice)', html: String.raw`
+<h2>Vélocimétrie laser par franges (TD5, TP5)</h2>
+<p>Un séparateur de front d'onde coupe le faisceau en 2 faisceaux parallèles d'amplitude $E_0$, distants de $\Delta x$. Une lentille de focale $F'$ les fait se croiser à son foyer avec un demi-angle $\theta$. Dans le volume de croisement, ils interfèrent et forment des <b>franges</b> parallèles à l'axe.</p>
+<figure class="fig"><svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk" font-size="12" fill="#8d96b2">
+<path d="M20 50 H200 L400 85 L560 113 M20 120 H200 L400 85 L560 57" fill="none" stroke="#f472b6" stroke-width="2"/>
+<rect x="196" y="35" width="8" height="100" rx="4" fill="#cfd6ea55"/><text x="180" y="155">objectif F'</text>
+<g stroke="#f472b6aa">${[...Array(7)].map((_, k)=>'<path d="M'+(380+k*6)+' 72 V98"/>').join('')}</g>
+<text x="350" y="125" fill="#e8ebf4">franges d'interfrange i</text><text x="30" y="88">Δx</text><path d="M60 52 V118" stroke="#8d96b2"/></svg>
+<figcaption>Une particule qui traverse les franges diffuse une lumière modulée à la fréquence $f = V_x/i$.</figcaption></figure>
+<p>Avec $\vec k_{1,2} = k(\pm\sin\theta, 0, \cos\theta)$ et $\vec E_j = E_0\cos(\omega t-\vec k_j\cdot\vec r)$ :</p>
+<div class="f">$$I \propto \langle(\vec E_1+\vec E_2)^2\rangle = E_0^2\left[1+\cos\big((\vec k_1-\vec k_2)\cdot\vec r\big)\right] = E_0^2\left[1+\cos\left(\frac{4\pi\sin\theta}{\lambda}x\right)\right]$$</div>
+<div class="f">$$\boxed{i = \frac{\lambda}{2\sin\theta}}\qquad \tan\theta = \frac{\Delta x/2}{F'}\qquad \boxed{V_x = i\cdot f}$$</div>
+<p>Les franges brillantes sont en $x = m\,i$, les sombres en $x = (m+\tfrac12)\,i$.</p>
+<div class="box tip"><b>AN du TD5</b>λ = 635 nm, Δx = 3 cm, F' = 400 mm. On obtient θ = 2,15°, puis i ≈ 8,47 µm. Avec f = 5 MHz, V = 42,4 m/s ≈ <b>153 km/h</b> : excès de vitesse !</div>
+<p><b>TP5 (Polytec LSV-2000, λ = 658 nm, classe 3B, lunettes obligatoires)</b> : on mesure l'interfrange en mesurant l'angle entre les faisceaux. La surface de l'objet doit être placée au point de convergence (là où sont les franges), et le déplacement doit être perpendiculaire, selon x. Sinon, on mesure seulement la projection $V\cos\varphi$ ou on n'a pas de signal.</p>
+
+<h2>Modulateur de phase (Mach-Zehnder, Annale 2024)</h2>
+<p>On note $I_0 = E_0^2/2$. Sur chaque branche, le champ vaut $\frac{E_0}{\sqrt2}\cos\omega t$ : à chaque nœud du coupleur équilibré, on divise le champ par $\sqrt2$, car ce sont les <b>intensités</b> qui s'additionnent. La branche haute est déphasée de $\Delta\phi$. Au nœud de sortie :</p>
+<div class="f">$$E = \frac{E_0}{2}\left[\cos(\omega t+\Delta\phi)+\cos\omega t\right]\ \Rightarrow\ I_1 = \langle E^2\rangle = \frac{E_0^2}{4}\left(\tfrac12+\tfrac12+\cos\Delta\phi\right) = \frac{I_0}{2}\left[1+\cos\Delta\phi\right]$$</div>
+<p>Le déphasage vient de l'<b>effet Pockels</b> (électro-optique linéaire) : la biréfringence induite est proportionnelle au champ électrique appliqué, donc $\Delta\phi = \pi V/V_\pi$. La sensibilité est maximale à mi-hauteur, au point de <b>quadrature</b> :</p>
+<div class="f">$$P(V) = \frac{P_{max}}{2}\left[1+\cos\frac{\pi V}{V_\pi}\right]\quad\Rightarrow\quad \eta_{max} = \left|\frac{dP}{dV}\right|_{max} = \frac{P_{max}}{2}\cdot\frac{\pi}{V_\pi}$$</div>
+<p>Le corrigé complet (8 mW, Vπ = 6 V, −5 dBm, 150 km, résultat ≈ −84,6 dBm) est dans la partie Exos.</p>
+<h2>Chaîne de transmission complète (bilan de liaison)</h2>
+<p>La chaîne comprend un transducteur électrique-optique (laser et modulateur), un canal (fibre, amplificateurs, coupleurs) et un transducteur optique-électrique (photodiode rapide et amplificateur bas bruit). Pour faire le bilan :</p>
+<ol><li>Convertir le niveau électrique : dBm → W → $V_{rms} = \sqrt{PR}$ avec R = 50 Ω.</li><li>Puissance optique modulée : $P_{rms} = \eta\,V_{rms}$.</li><li>Fibre : on soustrait $\alpha L$ en dB.</li><li>Photodiode : $I = \sigma P$.</li><li>Puissance électrique : $P_e = RI^2$, puis conversion en dBm.</li></ol>
+<div class="box trap"><b>Piège</b>Une perte optique de X dB devient une perte de <b>2X dB</b> en puissance électrique, car $P_e\propto I^2\propto P_{opt}^2$.</div>
+`}
+];
+
+const FORMULAIRE = String.raw`
+<style>.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}.fg .card h3{margin-top:0}.fg .f{margin:8px 0}.given{float:right}</style>
+<div class="fg">
+<div class="card" style="--c:#ff3b5c"><div class="beam"></div><h3>🔴 Laser & matériau</h3>
+<div class="f">$\lambda_{mat} = \lambda_0/n$ · $\nu$ inchangée · $v = c/n$</div>
+<div class="f">$g \ge \alpha_i - \frac{1}{2L}\ln(R_1R_2)$</div>
+<div class="f">$h\nu = hc/\lambda$ · $h = 6{,}62\cdot10^{-34}$ J·s</div>
+<div class="f">$E[\text{eV}] = 1{,}24/\lambda[\mu m]$</div></div>
+<div class="card" style="--c:#a78bfa"><div class="beam"></div><h3>🟣 Cavité Fabry-Pérot</h3>
+<div class="f"><span class="pill c given" style="--c:var(--amb)">donnée</span>$ISL_\lambda = \dfrac{\lambda^2}{2nL}$ · $ISL_\nu = \dfrac{c}{2nL}$</div>
+<div class="f">$\tau_{AR} = 2nL/c = 1/ISL_\nu$</div>
+<div class="f">$F = \dfrac{ISL}{\Delta\nu}\approx\dfrac{\pi\sqrt R}{1-R}$</div>
+<div class="f">$\tau_{ph} = \tau_{AR}\dfrac{F}{2\pi}$ · $\Delta\nu = \dfrac{1}{2\pi\tau_{ph}}$ · $Q = \nu/\Delta\nu$</div>
+<div class="f">$\Delta\lambda = \dfrac{\lambda^2}{c}\Delta\nu$ · $\Delta\nu_L\propto\dfrac{h\nu}{P}\Delta\nu^2$</div>
+<div class="f">$\dfrac{I_t}{I_i} = \dfrac{1}{1+\frac{4R}{(1-R)^2}\sin^2(\phi/2)}$</div></div>
+<div class="card" style="--c:#35f0a0"><div class="beam"></div><h3>🟢 Faisceaux gaussiens</h3>
+<div class="f">$w(z) = w_0\sqrt{1+(z/z_R)^2}$ · $z_R = \pi w_0^2/\lambda$</div>
+<div class="f">$R(z) = z[1+(z_R/z)^2]$ · $\theta = \lambda/(\pi w_0)$</div>
+<div class="f"><span class="pill c given" style="--c:var(--amb)">donnée</span>$w_1 = \dfrac{\lambda f}{\pi w_i}$</div>
+<div class="f">$w\theta = M^2\lambda/\pi$ (invariant) · $I = I_0e^{-2r^2/w^2}$</div>
+<div class="f">$T = 1-e^{-2a^2/w^2}$ · $P_{faisceau} = I_0\pi w^2/2$</div>
+<div class="f">$NOHD = \frac1\Theta\left(\sqrt{4P/(\pi MPE)}-D_0\right)$</div></div>
+<div class="card" style="--c:#ffb547"><div class="beam"></div><h3>🟡 Réseaux</h3>
+<div class="f">$\sin\alpha+\sin\beta_k = k\lambda/a = kn\lambda$</div>
+<div class="f">$\frac{\sin\alpha-1}{n\lambda}\lt k\lt \frac{\sin\alpha+1}{n\lambda}$</div>
+<div class="f">Littrow : $2\sin\theta = kn\lambda$</div>
+<div class="f">Cavité : $2L_{opt} = m\lambda$</div></div>
+<div class="card" style="--c:#4cc9f0"><div class="beam"></div><h3>🔵 Fibres & Bragg</h3>
+<div class="f">$ON = n_0\sin\theta = \sqrt{n_c^2-n_g^2}$</div>
+<div class="f">$V = \dfrac{2\pi a}{\lambda}ON \lt  2{,}405$ (monomode) · $N\approx V^2/2$</div>
+<div class="f">$n_g\lt n_{eff} = \beta/k_0\lt n_c$</div>
+<div class="f">$\lambda_B = 2n_e\Lambda$ · $\dfrac{\Delta\lambda_B}{\lambda_B} = a\Delta T+b\varepsilon+c\Delta P$</div>
+<div class="f">$a\approx7{,}8\cdot10^{-6}/°C$ · $b\approx0{,}78$</div>
+<div class="f">$\alpha_{dB/km} = -\frac{10}{L}\log\frac{P_L}{P_0}$</div></div>
+<div class="card" style="--c:#ff8a3d"><div class="beam"></div><h3>🟠 Mesure & détection</h3>
+<div class="f"><span class="pill c given" style="--c:var(--amb)">donnée</span>$P = V^2/R$ · $P_{dBm} = 10\log P_{mW}$</div>
+<div class="f">$\sigma = \eta\dfrac{q}{h\nu} = \eta\dfrac{\lambda[\mu m]}{1{,}24}$ A/W</div>
+<div class="f">$FWHM = 2\sqrt{2\ln2}\,\sigma\approx2{,}355\sigma$</div>
+<div class="f">$\int e^{-(x-x_0)^2/2\sigma^2}dx = \sigma\sqrt{2\pi}$</div>
+<div class="f">Battement : $\cos A\cos B = \frac12[\cos(A+B)+\cos(A-B)]$</div>
+<div class="f">Lorentzienne : $A(f) = \dfrac{A_{max}}{1+(f/f_0)^2}$ ; raie = mesure/2</div></div>
+<div class="card" style="--c:#f472b6"><div class="beam"></div><h3>🩷 Interférences</h3>
+<div class="f">$i = \dfrac{\lambda}{2\sin\theta}$ · $V_x = i\,f$</div>
+<div class="f">$I = \langle E^2\rangle$ · $\langle\cos^2\rangle = \frac12$</div>
+<div class="f">$I_1 = \frac{I_0}{2}(1+\cos\Delta\phi)$ · $\Delta\phi = \pi V/V_\pi$</div></div>
+<div class="card" style="--c:#8d96b2"><h3>📏 Constantes & conversions</h3>
+<div class="f">$c = 3\cdot10^8$ m/s · $q = 1{,}6\cdot10^{-19}$ C</div>
+<div class="f">1,55 µm ↔ 193,5 THz · 1 nm ↔ 125 GHz · 1 pm ↔ 125 MHz</div>
+<div class="f">$n_{SC}\approx3{,}5$ · $n_{silice}\approx1{,}45$ · 1 mrad = 0,0573°</div></div>
+</div>`;
+
+// Flashcards: one per line — "chapitre | question | réponse". A leading * marks an annale course question (reused in the DS blanc).
+const CARDS = String.raw`
+*laser | Quelles sont les 3 briques de base d'un laser ? | ① <b>Milieu amplificateur</b> : il amplifie par émission stimulée. ② <b>Pompage</b> (optique ou électrique) : il crée l'inversion de population. ③ <b>Cavité résonante</b> (Fabry-Pérot) : elle assure la contre-réaction et sélectionne les modes longitudinaux et transverses.
+*laser | Pourquoi un matériau à seulement 2 niveaux d'énergie ne peut-il pas faire un laser ? | Absorption et émission stimulée ont la même probabilité ($B_{12}=B_{21}$). Le pompage ne peut au mieux qu'égaliser les populations ($N_2=N_1$) : le milieu devient transparent (saturation), mais l'inversion de population est impossible.
+laser | Différence entre émission spontanée et émission stimulée ? | Spontanée : désexcitation aléatoire, photon de phase et de direction aléatoires, lumière incohérente. Stimulée : désexcitation provoquée par un photon incident, photon émis identique (même ν, phase, direction, polarisation), d'où une amplification cohérente.
+laser | Avantage du pompage à 4 niveaux (Nd:YAG) sur le pompage à 3 niveaux (rubis) ? | Le niveau bas de la transition laser n'est pas le fondamental : il est très faiblement peuplé à l'équilibre thermique et se vide rapidement. L'inversion est facile et le seuil bas. Avec 3 niveaux, il faut pomper plus de la moitié des atomes.
+*laser | Expliquer le fonctionnement du laser He-Ne à partir de son diagramme d'énergie. | Une décharge excite l'He vers des niveaux métastables (2¹S₀, 2³S₁). Par collisions, l'He transfère son énergie aux niveaux 5s et 4s du Ne, d'énergie quasi égale, ce qui crée l'inversion dans le Ne. Raies : 3391 nm (5s→4p), 633 et 543 nm (5s→3p), 1152 et 1523 nm (4s→3p). La raie rouge est sélectionnée par les miroirs diélectriques.
+laser | Qui a réalisé le 1er laser, en quelle année, avec quel milieu ? | Theodore Maiman, 1960 : laser à rubis pompé par lampe flash. Le 1er laser à gaz (He-Ne) date de 1961.
+laser | Qui a prédit l'émission stimulée, et quand ? | Albert Einstein, en 1917.
+laser | Longueur d'onde dans un semi-conducteur ($n=3{,}5$) d'une diode émettant à 1550 nm dans l'air ? | $\lambda = 1550/3{,}5 \approx 443$ nm. La fréquence ne change pas, seule la période spatiale change.
+laser | Forme typique du faisceau d'une diode laser à émission par la tranche ? | Faisceau elliptique et très divergent (≈ 60° × 30°), car le guide d'onde de sortie est très petit et non carré : c'est l'effet de la diffraction.
+cavite | Condition de seuil laser (condition sur le gain) ? | $g \ge \alpha_i + \alpha_{m}$ avec $\alpha_m = -\frac{1}{2L}\ln(R_1R_2)$, obtenue en écrivant que $R_1R_2e^{2(g-\alpha_i)L}\ge1$ sur un aller-retour.
+cavite | Que devient le gain net au-dessus du seuil ? | Il est bloqué (clampé) à zéro : il ne dépend plus du pompage. L'énergie de pompage supplémentaire est convertie en photons stimulés.
+cavite | Expressions de l'ISL en fréquence et en longueur d'onde ? | $ISL_\nu = \dfrac{c}{2nL} = \dfrac1{\tau_{AR}}$ et $ISL_\lambda = \dfrac{\lambda^2}{2nL}$.
+cavite | Comment passer d'une largeur en fréquence à une largeur en longueur d'onde ? | Par calcul différentiel : $\Delta\lambda = \dfrac{\lambda^2}{c}\Delta\nu$. À 1,55 µm : 1 nm ↔ 125 GHz et 1 pm ↔ 125 MHz.
+cavite | Définition et expression approchée de la finesse $F$ ? | $F = ISL_\nu/\Delta\nu$ (ISL divisé par la largeur à mi-hauteur des pics). Pour $R$ proche de 1 : $F\approx\dfrac{\pi\sqrt R}{1-R}$.
+cavite | Durée de vie du photon et lien avec la largeur de raie ? | $\tau_{ph} = \dfrac{1}{v\alpha_{FP}} = \tau_{AR}\dfrac{F}{2\pi}$ et $\Delta\nu = \dfrac{1}{2\pi\tau_{ph}}$. Plus les pertes sont fortes, plus le photon vit peu longtemps et plus la raie est large.
+cavite | Fonction de transfert d'Airy d'une cavité ? | $\dfrac{I_t}{I_i} = \dfrac{1}{1+\frac{4R}{(1-R)^2}\sin^2(\phi/2)}$. Maximum pour $\phi=2m\pi$, soit $2nL = m\lambda$. Plus $R$ est grand, plus les pics sont fins.
+cavite | Pourquoi parle-t-on de largeur de raie de la cavité « froide » ? | Parce que le calcul ignore le milieu à gain (émission spontanée, émission stimulée, absorption) : c'est la cavité passive. Avec le gain, la raie de la cavité active est des millions de fois plus fine.
+cavite | Formule de la largeur de raie de la cavité active, et les 2 conclusions du TD4 ? | $\Delta\nu_L\propto\dfrac{h\nu}{P}\Delta\nu^2$. ① La raie active (≈ 0,3 MHz) est bien plus fine que la raie de la cavité froide (≈ 140 GHz). ② Plus la puissance $P$ est grande, plus la raie est fine.
+cavite | Facteur de qualité d'un oscillateur ? | $Q = \nu/\Delta\nu$. Au TD4, $Q\approx1400$ pour les deux cavités (L = 120 µm, R = 30 % et L = 1 µm, R = 99 %).
+cavite | Que montre la comparaison des cavités (L = 120 µm, R = 30 %) et (L = 1 µm, R = 99 %) au TD4 ? | Elles ont la même $\alpha_{FP}\approx100$ cm⁻¹, donc le même $\tau_{ph}\approx1{,}1$ ps, le même Δν ≈ 140 GHz et le même Q. Une micro-cavité très réfléchissante (VCSEL) équivaut à une longue cavité peu réfléchissante.
+cavite | Comment extrait-on le courant de seuil d'une diode laser ? | Sur la caractéristique $P(I)$ : c'est l'abscisse de l'intersection des 2 tangentes, celle du régime d'émission spontanée et celle du régime d'émission stimulée.
+gauss | Équation de propagation dont le faisceau gaussien est solution ? | L'équation de Helmholtz $\Delta E + k^2E = 0$ (avec $k = \omega/v$), dans l'approximation paraxiale : $E = \psi(x,y,z)e^{-ikz}$ avec $\psi$ lentement variable.
+gauss | Expression de $w(z)$ et de $z_R$ ? | $w(z) = w_0\sqrt{1+(z/z_R)^2}$ et $z_R = \dfrac{\pi w_0^2}{\lambda}$.
+gauss | Que vaut $w$ en $z=z_R$ ? Que représente $z_R$ ? | $w(z_R) = \sqrt2\,w_0$. C'est la longueur de Rayleigh : elle sépare le champ proche (faisceau quasi parallèle) du champ lointain (divergence linéaire).
+gauss | Rayon de courbure $R(z)$ et ses limites ? | $R(z) = z[1+(z_R/z)^2]$. $R=\infty$ en $z=0$ (front plan au waist), $R$ minimal en $z=z_R$ ($R=2z_R$), $R\approx z$ pour $z\gg z_R$ (onde sphérique).
+gauss | Demi-angle de divergence d'un faisceau gaussien ? | $\theta = \dfrac{w_0}{z_R} = \dfrac{\lambda}{\pi w_0}$, ou $\dfrac{M^2\lambda}{\pi w_0}$ pour un faisceau réel.
+gauss | Définition de $w$ (le « waist ») ? | Le rayon pour lequel l'intensité vaut $I_0/e^2$ (13,5 %), ou le champ vaut $E_0/e$. On a $I = I_0e^{-2r^2/w^2}$ et $w = 2\sigma$.
+*gauss | Quel phénomène limite la qualité de collimation d'un faisceau laser ? Pourquoi ? | La diffraction : la lumière est une onde, et tout faisceau de taille finie $w_0$ diverge avec $\theta\approx\lambda/(\pi w_0)$. C'est un phénomène d'optique physique, inexplicable en optique géométrique.
+gauss | Waist image après une lentille de focale $f$ (waist objet au foyer) ? | $w_1 = \dfrac{\lambda f}{\pi w_0} = f\,\theta_0$. Le waist image se trouve au foyer image.
+*gauss | Que représente l'invariant optique ? Comment le mesure-t-on ? | C'est le produit $w_i\theta_i = M^2\lambda/\pi$ (Beam Parameter Product), conservé par un système optique parfait. On le mesure en relevant $w(z)$ à la caméra après collimation, puis après focalisation (méthode à 2 lentilles du TP2), et en ajustant la théorie pour obtenir $w$ et $M^2$.
+gauss | Qu'est-ce que le facteur $M^2$ ? Ordre de grandeur au TP ? | C'est le facteur de qualité du faisceau : on remplace $\lambda$ par $M^2\lambda$ ($M^2=1$ pour un gaussien parfait). On mesure ≈ 1,1 à 1,2 pour les diodes (VCSEL) du TP.
+gauss | Transmission d'un mode TEM₀₀ à travers un trou de rayon $a$ ? | $T = 1-\exp(-2a^2/w^2)$, obtenu en intégrant $I_0e^{-2r^2/w^2}\,2\pi r\,dr$ de 0 à $a$, puis en divisant par la puissance totale $I_0\pi w^2/2$.
+gauss | Principe du filtrage spatial ? | On place un trou au foyer de la lentille de focalisation. Le mode fondamental, concentré sur l'axe, passe mieux que les modes d'ordre supérieur (TEM₀₁, TEM₁₀…), dont l'énergie est plus éloignée de l'axe ($T'\lt T$). Le faisceau est ainsi « nettoyé ».
+gauss | Formule du NOHD ? | $NOHD = \dfrac1\Theta\left(\sqrt{\dfrac{4P}{\pi\,MPE}}-D_0\right)$, avec Θ la divergence en angle total et $D_0$ le diamètre de sortie. Au-delà de cette distance, l'éclairement est inférieur à la MPE.
+gauss | Ordre de grandeur de la MPE d'un laser visible continu ? | ≈ 2,55 mW/cm² (ANSI Z136.1). Un He-Ne de 0,8 mW donne ≈ 0,44 W/cm² en sortie de cavité : c'est dangereux.
+reseau | Formule des réseaux en réflexion ? | $\sin\alpha+\sin\beta_k = k\lambda/a = kn\lambda$, avec $n$ le nombre de traits par unité de longueur.
+reseau | Encadrement des ordres observables ? | $\dfrac{\sin\alpha-1}{n\lambda}\lt k\lt \dfrac{\sin\alpha+1}{n\lambda}$, obtenu en imposant $|\sin\beta_k|\lt 1$.
+reseau | Qu'est-ce que l'angle de blaze (miroitement) ? | C'est l'inclinaison θ des traits en dents de scie, qui concentre l'énergie dans un ordre donné plutôt que dans l'ordre 0. En Littrow : $2\sin\theta = kn\lambda$. Exemple : 1200 tr/mm, 26,73° → 750 nm à l'ordre 1.
+*reseau | Quelle propriété du réseau est utilisée dans le laser accordable du TP3 ? | Sa dispersion angulaire dans les ordres ±1 : l'angle diffracté dépend de λ. En Littrow, seule la λ qui vérifie $2\sin\theta = n\lambda$ est renvoyée dans la diode, et en tournant le réseau on change cette λ.
+reseau | Pourquoi l'ordre 0 ne permet-il pas d'accorder un laser ? | L'ordre 0 est une réflexion spéculaire, non dispersive : toutes les λ partent dans la même direction. Le réseau se comporte alors comme un simple miroir.
+reseau | Rôle du traitement antireflet sur la diode du laser à cavité étendue ? | Il supprime la cavité propre de la diode (R ≈ 10⁻³), qui devient un simple amplificateur (SLED). Sans lui, une résonance résiduelle entrerait en compétition avec la cavité étendue.
+*reseau | Pourquoi l'accordabilité du laser à cavité étendue du TP semble-t-elle continue ? | La cavité est longue (quelques cm), donc $ISL_\lambda = \lambda^2/(2nL)$ ne vaut que quelques pm. C'est bien plus petit que la résolution du spectromètre (0,28 nm) : les sauts de modes existent, mais l'appareil ne les résout pas.
+reseau | Les 2 conditions que doit remplir la λ émise par un laser à cavité étendue ? | ① Être sélectionnée par le réseau (formule des réseaux, Littrow). ② Satisfaire la condition Fabry-Pérot $2L_{opt} = m\lambda$. On obtient des sauts de modes si $L_{opt}$ reste constante pendant la rotation.
+reseau | Comment obtenir une accordabilité continue sans saut de mode ? | Il faut à la fois tourner et translater le réseau, par exemple en configuration Littrow à pivot distant (ou Littman-Metcalf). Le numéro de mode $m_{FP} = d/\Lambda$ reste alors constant.
+fibre | Ouverture numérique d'une fibre ? | $ON = n_0\sin\theta_{max} = \sqrt{n_c^2-n_g^2}$. Environ 0,14 pour une SMF28, soit un angle d'acceptance d'environ 8°.
+fibre | Fréquence normalisée V et condition monomode ? | $V = \dfrac{2\pi a}{\lambda}ON$. La fibre est monomode si $V\lt 2{,}405$. Pour V grand, $N\approx V^2/2$ modes.
+fibre | Comment varie le nombre de modes si $n_1$ ↑, $n_2$ ↑, $2a$ ↑, $\lambda$ ↑ ? | $n_1$ ↑ : plus de modes. $n_2$ ↑ : moins. $2a$ ↑ : plus. $\lambda_0$ ↑ : moins. (Tout passe par $V$.)
+fibre | Condition de guidage d'un mode sur l'indice effectif ? | $n_g \lt  n_{eff} \lt  n_c$, avec $n_{eff} = \beta/k_0$. Si $n_{eff}\lt n_g$, le mode est radiatif.
+fibre | Pourquoi les télécoms utilisent-elles 1,55 µm ? | C'est le minimum d'atténuation de la silice : ≈ 0,2 dB/km, proche de la limite de 0,18 dB/km due à la diffusion Rayleigh.
+fibre | Diamètre de cœur maximal d'une SMF28 (ON = 0,14) monomode à 1,55 µm ? | $2a \lt  \dfrac{2{,}405\,\lambda}{\pi\,ON}\approx 8{,}5\,\mu$m.
+fibre | Relation de Bragg d'un réseau fibré ? | $\lambda_B = 2n_e\Lambda$, avec $n_e$ l'indice effectif du mode et $\Lambda$ le pas de la modulation d'indice.
+*fibre | Propriétés et applications d'un réseau de Bragg photo-inscrit ? | C'est un miroir très sélectif (≈ 0,2 nm) centré sur $\lambda_B$, transparent ailleurs. $\lambda_B$ se décale avec la température (≈ 10 pm/°C), l'allongement (≈ 1,2 pm/µε) et la pression. Applications : capteurs (BTP, ouvrages, aéronautique), filtres WDM, miroirs de lasers à fibre.
+fibre | Valeurs des coefficients a (température) et b (allongement) du FBG ? | $a\approx7{,}8\cdot10^{-6}$ /°C, dominé par le coefficient thermo-optique $dn/dT$. $b = 1-p_e\approx0{,}78$, avec $p_e\approx0{,}22$.
+fibre | Expression simplifiée du rendement de couplage d'une diode elliptique dans une fibre ? | $\eta = \dfrac{4w_F^2w_{2x}w_{2y}}{(w_F^2+w_{2x}^2)(w_F^2+w_{2y}^2)}$. C'est l'intégrale de recouvrement, avec des fronts d'onde plans aux foyers.
+mesure | Pourquoi ne voit-on pas la vraie largeur de raie d'un laser avec un spectromètre à réseau ? | La raie laser (≈ 10⁻³ à 10⁻² pm) est 3 à 4 ordres de grandeur plus fine que la résolution du spectromètre (≈ 0,1 nm). On observe la fonction d'appareil (réponse impulsionnelle gaussienne) du spectromètre.
+*mesure | Peut-on observer l'étalement spectral réel d'un laser avec un spectromètre « haute résolution » (0,1 nm) ? | Non. Sa largeur de raie (quelques MHz, soit environ 0,01 pm) est très inférieure à 0,1 nm : on n'observe que la fonction d'appareil du spectromètre.
+*mesure | Principe de mesure de la largeur de raie d'une source cohérente, et ordre de grandeur ? | Battement optique auto-hétérodyne : le laser bat avec lui-même retardé (25 km de fibre, avec $\tau_0\gg\tau_c$). Un modulateur acousto-optique décale le battement à 80 MHz, et on lit une Lorentzienne sur un analyseur de spectre électrique, dont on divise la largeur à −3 dB par 2. Ordre de grandeur : quelques MHz, soit environ 10⁻³ à 10⁻² pm.
+mesure | Pourquoi la technique du battement est-elle indispensable ? | La porteuse optique est à ≈ 193 THz, alors qu'un analyseur de spectre électrique monte à quelques GHz. Le battement ($\cos A\cos B$) transpose l'information à la fréquence différence, mesurable électroniquement.
+mesure | Pourquoi divise-t-on par 2 la largeur mesurée en auto-hétérodyne ? | Le spectre de battement est l'autoconvolution de la raie laser : pour une Lorentzienne, la largeur mesurée vaut 2 fois celle du laser.
+mesure | Rôle du modulateur acousto-optique (80 MHz) au TP4 ? | Il décale la fréquence d'une voie, ce qui centre le battement sur 80 MHz, loin des basses fréquences où le bruit électronique est fort.
+*mesure | Pourquoi compléter l'analyse spectrale d'une source par une photodiode ? | Le spectromètre donne une forme en unités arbitraires. La photodiode mesure la puissance absolue, ce qui permet de calibrer le spectre ($\int I\,d\lambda = P$) en densité spectrale de puissance (µW/nm).
+mesure | Lien entre FWHM et écart-type d'une gaussienne ? | $FWHM = 2\sqrt{2\ln2}\,\sigma\approx2{,}355\,\sigma$. La demi-largeur à 13,5 % du maximum vaut $2\sigma$.
+mesure | Sensibilité d'une photodiode en fonction du rendement quantique ? | $\sigma = \dfrac IP = \eta\dfrac{q}{h\nu} = \eta\dfrac{\lambda[\mu m]}{1{,}24}$ A/W. Exemple : Si à 0,8 µm avec η = 99 % donne 0,64 A/W.
+mesure | Différence entre photodiodes PN et PIN ? | PN (P⁺N⁻) : sensible mais lente, car les porteurs de la zone de diffusion, à champ faible, sont collectés lentement. PIN : la zone intrinsèque, sous champ fort, absorbe les photons et collecte vite les porteurs, d'où une réponse rapide.
+mesure | Définition des dBm, et valeur de 1 mW dans 50 Ω en tension ? | $P_{dBm} = 10\log(P/1\,\text{mW})$. 1 mW dans 50 Ω correspond à $V_{rms} = \sqrt{PR}\approx224$ mV. Repères : −3 dB = ½ ; −47 dBm = 20 nW.
+mesure | Que signifient RBW, VBW et SPAN sur un analyseur de spectre ? | RBW : bande passante du filtre FI (résolution, à −3 dB). VBW : filtre vidéo passe-bas, placé après le détecteur, qui lisse le bruit. SPAN : largeur de la fenêtre fréquentielle analysée.
+interf | Interfrange du vélocimètre laser ? | $i = \dfrac{\lambda}{2\sin\theta}$, avec θ le demi-angle entre les faisceaux ($\tan\theta = \frac{\Delta x/2}{F'}$).
+interf | Comment obtient-on la vitesse d'une particule en vélocimétrie ? | La particule traverse les franges et diffuse une lumière modulée à la fréquence $f$. Sa vitesse est $V_x = i\cdot f$.
+interf | Intensité en sortie d'un modulateur Mach-Zehnder équilibré ? | $I_1 = \dfrac{I_0}{2}(1+\cos\Delta\phi)$, avec $\Delta\phi$ produit par l'effet Pockels (proportionnel à la tension V).
+interf | Où placer le point de fonctionnement d'un modulateur pour une sensibilité maximale ? | Au point de quadrature (mi-hauteur de $P(V)$, $\Delta\phi=\pi/2$), là où la pente $dP/dV$ est maximale : $\eta = \frac{P_{max}}2\frac{\pi}{V_\pi}$.
+interf | Pourquoi divise-t-on le champ par $\sqrt2$ à chaque nœud d'un coupleur équilibré ? | Ce sont les intensités (∝ E²) qui se partagent en 2 parts égales : chaque champ vaut donc $E/\sqrt2$.
+interf | Une perte optique de 30 dB devient combien de dB en puissance électrique après photodétection ? | 60 dB, car $P_e = RI^2$ avec $I\propto P_{opt}$, donc $P_e\propto P_{opt}^2$.
+`.trim().split('\n').map(l => { const ds = l.startsWith('*'); const [ch,q,a] = l.replace(/^\*/,'').split(' | '); return {ch:ch.trim(), q, a, ds}; });
+
+// QCM: "chapitre | énoncé | bonne réponse ;; fausse ;; fausse | explication". The first option is the correct one; options are shuffled at display time.
+const QCM = String.raw`
+laser | <span class="pill">DS 2025</span> La longueur d'onde au sein du milieu amplificateur d'un laser à semi-conducteur ($n = 3{,}5$) émettant dans l'air à 1550 nm vaut : | 443 nm ;; 775 nm ;; 1,55 µm | $\lambda_{mat} = \lambda_0/n = 1550/3{,}5 = 443$ nm. La fréquence est inchangée, seule la période spatiale diminue. (775 nm correspondrait à une division par 2.)
+gauss | <span class="pill">DS 2025</span> Laser à 850 nm, front d'intensité gaussien. Après collimation, on mesure un ½ angle de diffraction de $3\cdot10^{-2}$ degré. Son waist vaut environ (en µm) : | 520 ;; 250 ;; 18 | $\theta = 3\cdot10^{-2}\times\pi/180 = 5{,}24\cdot10^{-4}$ rad, puis $w = \lambda/(\pi\theta) = 850\cdot10^{-9}/(\pi\times5{,}24\cdot10^{-4})\approx 517\,\mu$m. Pense à convertir en radians !
+gauss | <span class="pill">DS 2025</span> Un He-Ne (raie rouge) a un waist de 0,25 mm en sortie de cavité. Waist approximatif (µm) du faisceau collimaté par une lentille de focale 1 cm ? | 8 ;; 16 ;; 2,5 | $w_1 = \lambda f/(\pi w_0) = 632{,}8\cdot10^{-9}\times0{,}01/(\pi\times0{,}25\cdot10^{-3})\approx 8\,\mu$m.
+mesure | <span class="pill">DS 2025</span> On injecte un laser dans un spectromètre de très haute résolution. Que voit-on ? | La réponse impulsionnelle gaussienne du spectromètre ;; Un peigne de Dirac ;; La forme lorentzienne de l'émission laser | La raie laser (≈ MHz, ≪ pm) est bien plus fine que la résolution (≈ 0,1 nm) : on voit la fonction d'appareil. Le peigne des modes et la Lorentzienne ne sont pas résolus.
+cavite | <span class="pill">DS 2025</span> L'ordre de grandeur de la largeur de raie typique d'une diode laser dédiée aux télécoms optiques vaut quelques… | millièmes de pm ;; dixièmes de pm ;; dixièmes de nm | Calcul du TD4 (diode télécom : L = 120 µm, R = 30 %, P = 7 mW) : $\Delta\nu_L\approx0{,}35$ MHz, soit $\Delta\lambda = \lambda^2\Delta\nu/c\approx3\cdot10^{-3}$ pm. Attention : le poly de TP4 annonce plutôt « entre le centième et le dixième de pm ». La réponse probable est « millièmes », mais l'énoncé est ambigu. Retiens surtout l'ordre de grandeur : de l'ordre du MHz, soit ≪ 1 pm.
+cavite | <span class="pill">DS 2025</span> Une cavité Fabry-Pérot froide a des pics de résonance de largeur à mi-hauteur 50 GHz. La durée de vie du photon vaut environ : | 3 ps ;; 30 ps ;; 3 ns | $\tau_{ph} = 1/(2\pi\Delta\nu) = 1/(2\pi\times5\cdot10^{10}) = 3{,}2$ ps.
+reseau | <span class="pill">DS 2025</span> On veut utiliser un réseau de diffraction pour construire un laser accordable. Quelle proposition est correcte ? | On utilise l'ordre −1 ou +1 du réseau pour établir la cavité ;; On utilise l'ordre 0 du réseau pour établir la cavité ;; On remplace le réseau par un miroir métallique et on le fait pivoter | Seuls les ordres non nuls sont dispersifs : la λ renvoyée dans la diode dépend de l'angle du réseau (Littrow). L'ordre 0 et un miroir ne sélectionnent aucune λ.
+fibre | <span class="pill">DS 2025</span> Fibre d'ON 0,14, rayon de cœur a = 4 µm, laser à 1 µm. D'après l'abaque de dispersion, le guide comprend : | 4 modes ;; 1 mode ;; 7 modes | $V = 0{,}14\times2\pi\times4/1 = 3{,}52$. Entre 2,405 et 3,83 existent HE₁₁, TE₀₁, TM₀₁ et HE₂₁, soit 4 modes.
+laser | Quelle combinaison constitue les 3 briques de base d'un laser ? | Milieu amplificateur, pompage, cavité résonante ;; Source, lentille, détecteur ;; Milieu amplificateur, réseau, photodiode | Le milieu à gain amplifie, le pompage crée l'inversion de population et la cavité fournit la contre-réaction.
+laser | Un milieu à 2 niveaux pompé optiquement permet au mieux d'atteindre : | $N_2 = N_1$ (transparence) ;; $N_2 \gt  N_1$ (inversion) ;; $N_2 = 0$ | Absorption et émission stimulée sont équiprobables : on sature à $N_2 = N_1$. Il faut au moins 3 niveaux.
+laser | Le photon émis par émission stimulée a, par rapport au photon incident : | même fréquence, phase, direction et polarisation ;; même fréquence mais une phase aléatoire ;; une fréquence double | C'est la base de l'amplification cohérente : le photon émis est un « clone » du photon incident.
+laser | Dans le laser He-Ne, l'élément qui sélectionne la raie rouge à 632,8 nm est : | les miroirs diélectriques de la cavité ;; le gaz d'hélium ;; un réseau de diffraction interne | Les traitements multicouches réfléchissent fortement à 633 nm et peu aux autres raies (543, 1152, 3391 nm…), qui ne passent donc pas le seuil.
+laser | Le premier laser (Maiman, 1960) utilisait : | un barreau de rubis pompé par lampe flash ;; un mélange He-Ne ;; une diode GaAs | Le 1er laser à gaz (He-Ne) est arrivé en 1961.
+laser | Avantage majeur du pompage à 4 niveaux : | le niveau bas de la transition laser est quasi vide ;; il n'y a pas besoin de cavité ;; la raie est plus large | L'inversion est obtenue avec un faible pompage, donc avec un seuil bas (Nd:YAG).
+cavite | Le seuil laser est atteint lorsque : | le gain compense les pertes internes et les pertes aux miroirs ;; le courant dépasse 100 mA ;; $R_1R_2 = 1$ | La condition s'écrit $g\ge\alpha_i - \frac{1}{2L}\ln(R_1R_2)$.
+cavite | Une cavité He-Ne a un ISL de 1090 MHz. Sa longueur (n = 1) vaut : | ≈ 13,8 cm ;; ≈ 27,5 cm ;; ≈ 1,4 m | $L = c/(2\cdot ISL) = 3\cdot10^8/(2\times1{,}09\cdot10^9) = 0{,}138$ m.
+cavite | ISL en longueur d'onde de cette cavité He-Ne (λ = 632,8 nm, L = 13,76 cm) : | ≈ 1,46 pm ;; ≈ 0,146 nm ;; ≈ 14,6 pm | $ISL_\lambda = \lambda^2/(2L) = (632{,}8\cdot10^{-9})^2/(0{,}275) = 1{,}46\cdot10^{-12}$ m.
+cavite | Quand la réflectivité des miroirs augmente, les pics de la fonction d'Airy : | s'affinent (finesse ↑) ;; s'élargissent ;; se décalent en fréquence | $F\approx\pi\sqrt R/(1-R)$ augmente : à R = 99 %, F ≈ 313, contre 2,46 à R = 30 %.
+cavite | Le temps d'aller-retour dans une cavité de diode laser (L = 120 µm, n = 3,5) vaut : | 2,8 ps ;; 1,4 ps ;; 0,8 ps | $\tau_{AR} = 2nL/c = 2\times3{,}5\times120\cdot10^{-6}/3\cdot10^8 = 2{,}8$ ps.
+cavite | À 1,55 µm, une largeur de 1 pm correspond en fréquence à : | ≈ 125 MHz ;; ≈ 125 GHz ;; ≈ 1,25 THz | $\Delta\nu = c\Delta\lambda/\lambda^2 = 3\cdot10^8\times10^{-12}/(1{,}55\cdot10^{-6})^2\approx125$ MHz.
+cavite | D'après $\Delta\nu_L\propto h\nu\,\Delta\nu^2/P$, si on double la puissance émise, la largeur de raie active : | est divisée par 2 ;; double ;; ne change pas | $\Delta\nu_L\propto 1/P$ : un laser plus puissant a une raie plus fine.
+gauss | En $z = z_R$, le rayon du faisceau gaussien vaut : | $\sqrt2\,w_0$ ;; $2w_0$ ;; $w_0/\sqrt2$ | $w(z_R) = w_0\sqrt{1+1} = \sqrt2\,w_0$.
+gauss | Au niveau du waist ($z = 0$), le front d'onde d'un faisceau gaussien est : | plan ($R = \infty$) ;; sphérique de rayon $z_R$ ;; de rayon minimal | $R(z) = z[1+(z_R/z)^2]\to\infty$ quand $z\to0$.
+gauss | La longueur de Rayleigh d'un faisceau He-Ne de waist 1 mm vaut environ : | 5 m ;; 5 cm ;; 50 m | $z_R = \pi w_0^2/\lambda = \pi\times10^{-6}/632{,}8\cdot10^{-9}\approx4{,}96$ m.
+gauss | La divergence d'un faisceau laser est fondamentalement due : | à la diffraction ;; aux aberrations des lentilles ;; à l'émission spontanée | Tout faisceau de taille finie diffracte, avec $\theta\approx\lambda/(\pi w_0)$ : c'est un effet d'optique physique.
+gauss | Le facteur $M^2$ d'un faisceau gaussien parfait vaut : | 1 ;; 0 ;; 2 | Pour un faisceau réel, $M^2\gt 1$ (≈ 1,1 à 1,2 au TP).
+gauss | L'invariant optique se conserve à travers un système parfait. Il s'agit de : | $w\,\theta$ ;; $w/\theta$ ;; $w+z_R$ | $w_0\theta_0 = w_1\theta_1 = w_2\theta_2 = M^2\lambda/\pi$.
+gauss | On focalise un faisceau collimaté ($w_1 = 500\,\mu$m, λ = 850 nm) avec f = 2,3 mm. Le waist au foyer vaut : | ≈ 1,2 µm ;; ≈ 12 µm ;; ≈ 0,12 µm | $w_2 = \lambda f/(\pi w_1) = 850\cdot10^{-9}\times2{,}3\cdot10^{-3}/(\pi\times5\cdot10^{-4}) = 1{,}24\,\mu$m.
+gauss | Un trou de rayon $a = w$ placé au waist transmet, pour le mode TEM₀₀ : | ≈ 86 % ;; ≈ 50 % ;; ≈ 63 % | $T = 1-e^{-2}\approx0{,}865$.
+gauss | Dans les specs Thorlabs, « Beam diameter 0,48 mm » et « divergence full angle 1,7 mrad » donnent : | $w = 0{,}24$ mm et un demi-angle de 0,85 mrad ;; $w = 0{,}48$ mm et un demi-angle de 1,7 mrad ;; $w = 0{,}96$ mm et un demi-angle de 3,4 mrad | Diamètre = 2w et angle total = 2θ.
+reseau | Réseau de 600 traits/mm, λ = 700 nm, incidence normale. Les ordres observables sont : | −2, −1, 0, 1, 2 ;; −1, 0, 1 ;; 0, 1, 2, 3 | $|k|\lt 1/(n\lambda) = 1/0{,}42 = 2{,}38$.
+reseau | Même réseau (600 tr/mm, 700 nm, α = 0) : angle de l'ordre 1 ? | 24,8° ;; 12,1° ;; 57,1° | $\sin\beta_1 = n\lambda = 0{,}42\Rightarrow\beta_1 = 24{,}8°$.
+reseau | En montage de Littrow, la relation entre l'angle et la longueur d'onde s'écrit : | $2\sin\theta = kn\lambda$ ;; $\sin\theta = 2kn\lambda$ ;; $\cos\theta = kn\lambda$ | Avec $\alpha = \beta = \theta$ dans $\sin\alpha+\sin\beta = kn\lambda$.
+reseau | Le traitement antireflet sur la diode d'un laser à cavité étendue sert à : | supprimer la cavité propre de la diode ;; augmenter la puissance de sortie de la diode seule ;; protéger la diode de l'humidité | La diode devient un pur milieu amplificateur (SLED), et la cavité est formée par la face arrière et le réseau.
+reseau | On tourne le réseau d'un laser à cavité étendue sans le translater. On observe : | des sauts de modes Fabry-Pérot ;; un accord parfaitement continu ;; l'arrêt de l'effet laser | Sans translation, $L_{opt}$ reste fixe et la λ passe d'un mode $m_{FP}$ au suivant.
+reseau | Au TP3 (L de quelques cm), les sauts de modes ne sont pas visibles au spectromètre car : | l'ISL (quelques pm) est très inférieur à la résolution (0,28 nm) ;; il n'y a pas de sauts de modes ;; le réseau est blazé | Par exemple $ISL = \lambda^2/(2L)\approx5{,}5$ pm pour L = 5 cm à 740 nm.
+fibre | Une fibre est monomode lorsque : | $V \lt  2{,}405$ ;; $V \gt  2{,}405$ ;; $ON \lt  0{,}14$ | 2,405 est le premier zéro de la fonction de Bessel $J_0$.
+fibre | Si on augmente la longueur d'onde injectée dans une fibre, le nombre de modes : | diminue ;; augmente ;; ne change pas | $V\propto1/\lambda$.
+fibre | Si on augmente l'indice de la gaine $n_2$ (avec $n_1$ fixe), le nombre de modes : | diminue ;; augmente ;; ne change pas | L'ON $=\sqrt{n_1^2-n_2^2}$ diminue, donc V diminue.
+fibre | Un mode guidé a un indice effectif : | compris entre $n_g$ et $n_c$ ;; supérieur à $n_c$ ;; inférieur à $n_g$ | Sous $n_g$, le mode est radiatif. Au-dessus de $n_c$, il n'y a pas de solution.
+fibre | L'atténuation minimale de la silice (≈ 0,2 dB/km) se situe vers : | 1,55 µm ;; 0,85 µm ;; 1,31 µm | La limite théorique (0,18 dB/km) vient de la diffusion Rayleigh. 1,31 µm correspond au zéro de dispersion, pas au minimum de pertes.
+fibre | Un réseau de Bragg fibré éclairé par une source large bande : | réfléchit une bande fine autour de $\lambda_B = 2n_e\Lambda$ ;; transmet uniquement $\lambda_B$ ;; absorbe tout le spectre | On observe un pic en réflexion et un creux en transmission.
+fibre | La sensibilité thermique d'un FBG à 1,55 µm est d'environ : | ≈ 12 pm/°C ;; ≈ 1,2 nm/°C ;; ≈ 0,12 pm/°C | $\Delta\lambda = a\lambda\Delta T = 7{,}8\cdot10^{-6}\times1550$ nm ≈ 12 pm/°C.
+fibre | Le couplage direct (butt coupling) d'une diode laser dans une fibre monomode a un rendement typique de : | 5 à 20 % ;; 90 à 99 % ;; 0,1 % | Le mode elliptique de la diode est mal adapté au mode circulaire de la fibre. Avec 2 lentilles bien choisies, on atteint près de 99 %.
+mesure | Une puissance de −47 dBm correspond à : | 20 nW ;; 20 µW ;; 47 nW | $10^{-4{,}7}$ mW ≈ $2\cdot10^{-5}$ mW = 20 nW.
+mesure | La largeur à mi-hauteur d'une gaussienne d'écart-type σ vaut : | $2\sqrt{2\ln 2}\,\sigma\approx2{,}355\,\sigma$ ;; $2\sigma$ ;; $\sigma\sqrt{2\pi}$ | On résout $e^{-x^2/2\sigma^2} = 1/2$. Ne confonds pas avec $2\sigma$, la demi-largeur à 13,5 %.
+mesure | Sensibilité d'une photodiode Si idéale (η = 99 %) à 0,8 µm : | ≈ 0,64 A/W ;; ≈ 1 A/W ;; ≈ 0,064 A/W | $\sigma = \eta\lambda[\mu m]/1{,}24 = 0{,}99\times0{,}8/1{,}24 = 0{,}64$ A/W.
+mesure | Pour des applications rapides, on préfère la photodiode : | PIN ;; P⁺N⁻ ;; à avalanche lente | Dans la PIN, la zone intrinsèque sous champ fort donne un transit rapide.
+mesure | En mesure auto-hétérodyne retardée, la largeur à −3 dB de la Lorentzienne mesurée vaut : | 2 fois la largeur de raie du laser ;; la largeur de raie du laser ;; la moitié de la largeur de raie | Le battement est l'autoconvolution de la raie : on divise par 2.
+mesure | La fibre de retard de 25 km du TP4 sert à : | décorréler les 2 champs ($\tau_0\gg\tau_c$) ;; atténuer le signal ;; compenser la dispersion | Si le retard est trop court, les champs restent corrélés et la mesure est limitée par la RBW.
+mesure | Une puissance électrique de 1 mW dans 50 Ω correspond à une tension efficace de : | ≈ 224 mV ;; ≈ 50 mV ;; ≈ 7 mV | $V = \sqrt{PR} = \sqrt{10^{-3}\times50} = 0{,}224$ V.
+interf | Vélocimètre : λ = 635 nm, Δx = 3 cm, F' = 400 mm. L'interfrange vaut environ : | 8,5 µm ;; 17 µm ;; 4,2 µm | θ = arctan(1,5/40) = 2,15°, puis $i = \lambda/(2\sin\theta) = 8{,}47\,\mu$m.
+interf | Le détecteur d'un vélocimètre (i = 8,47 µm) mesure 5 MHz. La vitesse de la particule vaut : | ≈ 42 m/s ;; ≈ 4,2 m/s ;; ≈ 590 m/s | $V = i\,f = 8{,}47\cdot10^{-6}\times5\cdot10^6 = 42{,}4$ m/s, soit environ 153 km/h.
+interf | Intensité de sortie d'un Mach-Zehnder équilibré sans pertes : | $\frac{I_0}{2}(1+\cos\Delta\phi)$ ;; $I_0\cos\Delta\phi$ ;; $\frac{I_0}{4}(1+\cos\Delta\phi)$ | Au maximum ($\Delta\phi = 0$), on retrouve $I_0$ : il n'y a pas de perte.
+interf | Pente maximale d'un modulateur avec $P_{max}$ = 8 mW et $V_\pi$ = 6 V : | ≈ 2,1 mW/V ;; ≈ 1,3 mW/V ;; ≈ 4,2 mW/V | $\eta = \frac{P_{max}}{2}\frac{\pi}{V_\pi} = 4\times\pi/6\approx2{,}09$ mW/V, au point de quadrature (V = 3 V).
+interf | 150 km de fibre à 0,2 dB/km. La puissance électrique détectée chute de : | 60 dB ;; 30 dB ;; 15 dB | La perte optique vaut 30 dB, mais $P_e\propto I^2\propto P_{opt}^2$, donc 60 dB en électrique.
+`.trim().split('\n').map(l => { const [ch,q,o,e] = l.split(' | '); return {ch:ch.trim(), q, o:o.split(' ;; '), a:0, e}; });
+
+// Exercices corrigés. Blocks: "=== id | chapitre | groupe | tag | titre", then the statement, then "?? question" / "!! correction" pairs.
+const EXOS = String.raw`
+=== td1 | mesure | Travaux dirigés | TD1 | Fonction d'appareil & largeur de raie
+<p>Diode Eagleyard EYP-RWE-0740 pour cavité étendue (TP3) : $\lambda_c = 740$ nm, $L = 1500\,\mu$m, $n = 3{,}5$. On prend $R = 30\%$, c'est-à-dire la diode sans son traitement antireflet. On donne $\tau_{AR} = 2nL/c$, $\tau_{ph} = \tau_{AR}F/2\pi$, $F = \pi\sqrt R/(1-R)$ et $\Delta\nu = 1/(2\pi\tau_{ph})$.</p>
+<p>On a éclairé le spectromètre du TP Contraintes avec le laser à cavité externe. On obtient une gaussienne centrée vers 736,7 nm, de maximum ≈ 1,5·10⁴ coups. À mi-hauteur, elle s'étend d'environ 736,5 à 736,9 nm.</p>
+?? Calculer $\tau_{AR}$, $F$, $\tau_{ph}$ et $\Delta\nu$.
+!! $\tau_{AR} = \dfrac{2\times3{,}5\times1{,}5\cdot10^{-3}}{3\cdot10^8} = 35$ ps<br>$F = \dfrac{\pi\sqrt{0{,}3}}{0{,}7} = 2{,}46$<br>$\tau_{ph} = 35\times\dfrac{2{,}46}{2\pi} = 13{,}7$ ps<br>$\Delta\nu = \dfrac{1}{2\pi\times13{,}7\cdot10^{-12}} = 11{,}6$ GHz. Vérification : $\Delta\nu = ISL/F = 28{,}6/2{,}46$ GHz.
+?? En déduire la largeur de raie de la cavité froide $\Delta\lambda$ en nm.
+!! $\Delta\lambda = \dfrac{\lambda^2}{c}\Delta\nu = \dfrac{(740\cdot10^{-9})^2\times1{,}16\cdot10^{10}}{3\cdot10^8} = 2{,}1\cdot10^{-11}$ m $\approx$ <b>0,021 nm (21 pm)</b>.
+?? Comment extraire l'écart-type σ de la gaussienne expérimentale ? Valeur ?
+!! Deux méthodes : mesurer la FWHM et diviser par 2,355, ou mesurer la demi-largeur à 13,5 % du maximum, qui vaut 2σ. Ici FWHM ≈ 0,4 nm, d'où <b>σ ≈ 0,17 nm</b> (lecture graphique, à ±0,02 nm près).
+?? La puissance mesurée par photodiode vaut 1 mW. Calibrer la courbe.
+!! $P = \int I(\lambda)d\lambda = I_{max}\sigma\sqrt{2\pi}$, donc $I_{max} = \dfrac{1\text{ mW}}{0{,}17\times2{,}507}\approx$ <b>2,3 mW/nm</b>. C'est une <b>densité spectrale de puissance</b>. Le facteur de calibrage vaut environ 2,3 mW/nm pour 1,5·10⁴ coups.
+?? Établir le lien entre FWHM et σ.
+!! On résout $e^{-x^2/2\sigma^2} = \tfrac12$, d'où $x = \sigma\sqrt{2\ln2}$ et $FWHM = 2\sqrt{2\ln2}\,\sigma\approx2{,}355\,\sigma\approx$ 0,40 nm.
+?? Comparer avec le spectre de la SLED du TP Contraintes. Conclure.
+!! La raie mesurée du laser (0,4 nm) est 20 fois plus large que la raie de la cavité froide (21 pm), et des millions de fois plus large que la raie réelle du laser actif (de l'ordre du MHz). Ce que l'on voit est la <b>fonction d'appareil</b> du spectromètre (résolution ≈ 0,1 à 0,28 nm, pixels). Le spectre affiché est la convolution source ⊗ appareil : pour un laser, c'est l'appareil qui domine.<br>La SLED (large bande, dizaines de nm, incohérente) est beaucoup plus large que la résolution : son spectre affiché est bien le vrai spectre. Pour mesurer une vraie largeur de raie laser, il faut une autre technique : le battement optique (TP4).
+
+=== td2a | gauss | Travaux dirigés | TD2.1 | Propagation & transformation d'un faisceau He-Ne
+<p>Un laser He-Ne émet sur sa raie rouge (632,8 nm) avec un waist $w_0 = 1$ mm. On place $w_0$ au foyer objet d'une lentille $L_1$ de focale $f_1 = 50$ cm.</p>
+?? Comment est faite la sélection en longueur d'onde ? Que représente $w_0$ et où se situe-t-il ?
+!! La sélection est faite par les <b>miroirs diélectriques</b> de la cavité, très réfléchissants à 633 nm seulement. $w_0$ est le rayon minimal du faisceau (à $1/e^2$ en intensité), là où le front d'onde est plan. Il se situe <b>dans la cavité</b> : sur le miroir plan pour une cavité plan-concave, au centre pour une cavité symétrique.
+?? Rappeler les 3 briques de base d'un laser.
+!! Le milieu amplificateur (mélange He-Ne), le pompage (décharge électrique) et la cavité résonante (2 miroirs).
+?? Calculer le waist image $w_1$ en mm.
+!! $w_1 = \dfrac{\lambda f_1}{\pi w_0} = \dfrac{632{,}8\cdot10^{-9}\times0{,}5}{\pi\times10^{-3}} = 1{,}007\cdot10^{-4}$ m = <b>0,101 mm</b>.
+?? Calculer le rayon $w_{01}$ du faisceau dans le plan de $L_1$ (3 décimales). Interpréter.
+!! $z_R = \pi w_0^2/\lambda = 4{,}96$ m, donc $w_{01} = w_0\sqrt{1+(0{,}5/4{,}96)^2} = $ <b>1,005 mm</b>. L'écart est faible car $f_1 = 0{,}5\text{ m}\ll z_R$ : la lentille est en <b>champ proche</b>, où le faisceau n'a pratiquement pas divergé.
+?? Donner l'équation qui donne la position $d_1$ de $w_1$ par rapport à la lentille.
+!! Par retour inverse de la lumière, le faisceau convergent qui part de la lentille (rayon $w_{01}$) est le faisceau issu du waist $w_1$ et propagé sur $d_1$ : $w_{01} = w_1\sqrt{1+(d_1/z_{R1})^2}$, avec $z_{R1} = \pi w_1^2/\lambda$. Donc $d_1 = z_{R1}\sqrt{(w_{01}/w_1)^2-1}$.
+?? Application numérique pour $d_1$. Conclure.
+!! $z_{R1} = \pi(1{,}007\cdot10^{-4})^2/632{,}8\cdot10^{-9} = 5{,}04$ cm, donc $d_1 = 0{,}0504\times\sqrt{(1{,}005/0{,}1007)^2-1}\approx$ <b>0,500 m = f₁</b>. Quand le waist objet est au foyer objet, le waist image est exactement au foyer image. Croquis : faisceau quasi parallèle jusqu'à la lentille, puis convergence vers un pincement de 0,1 mm à 50 cm.
+?? (Bonus) Matrices ABCD.
+!! On utilise le paramètre complexe $\dfrac1q = \dfrac1R - i\dfrac{\lambda}{\pi w^2}$ et la loi $q_2 = \dfrac{Aq_1+B}{Cq_1+D}$. Propagation sur une distance $d$ : $\begin{pmatrix}1&d\\0&1\end{pmatrix}$. Lentille mince : $\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}$.
+
+=== td2b | fibre | Travaux dirigés | TD2.2 | Mode matching : couplage diode → fibre
+<p>On couple une diode laser à 1550 nm (mode elliptique) dans une fibre monomode ($w_F = 5{,}2\,\mu$m) avec 2 lentilles : collimation $f_1 = 5$ mm, puis focalisation $f_2$. Les ½ angles d'émission sont $\theta_x = 25°$ et $\theta_y = 30°$, avec $M^2 = 1$. Le rendement est $\eta = \dfrac{|\iint E_{2L}E_F\,dxdy|^2}{\iint|E_{2L}|^2\iint|E_F|^2}$, avec $E_{2L} = K_Le^{-x^2/w_{2x}^2-y^2/w_{2y}^2}$, $K_L = \sqrt{2/(\pi w_{2x}w_{2y})}$, et $E_F = K_Fe^{-(x^2+y^2)/w_F^2}$, $K_F = \sqrt{2/\pi}/w_F$.</p>
+?? Montrer que les 2 intégrales du dénominateur valent 1.
+!! $\int e^{-2x^2/w^2}dx = w\sqrt{\pi/2}$. Donc $\iint|E_{2L}|^2 = \dfrac{2}{\pi w_{2x}w_{2y}}\cdot w_{2x}\sqrt{\tfrac\pi2}\cdot w_{2y}\sqrt{\tfrac\pi2} = 1$. Même calcul pour la fibre.
+?? Avec $z_k = a_k+ib_k$ et $\sigma_k^2 = 1/(2z_k)$, montrer que $|\iint E_{2L}E_F|^2 = 4\pi^2K_L^2K_F^2|\sigma_1|^2|\sigma_2|^2$.
+!! $\int e^{-z_1x^2}dx = \sqrt{\pi/z_1} = \sqrt{2\pi}\,\sigma_1$. Le produit des deux intégrales vaut $2\pi\sigma_1\sigma_2K_LK_F$, et son module au carré $4\pi^2K_L^2K_F^2|\sigma_1|^2|\sigma_2|^2$. De plus, $|\sigma_1|^2 = \dfrac{1}{2|z_1|} = \dfrac{1}{2\sqrt{a_1^2+b_1^2}}$.
+?? Fronts d'onde plans aux foyers ($b_k = 0$) : expression simplifiée de η.
+!! $a_1 = \dfrac1{w_{2x}^2}+\dfrac1{w_F^2}$ et $a_2 = \dfrac1{w_{2y}^2}+\dfrac1{w_F^2}$. On en déduit $\eta = \dfrac{4}{w_{2x}w_{2y}w_F^2\,a_1a_2} = \boxed{\dfrac{4w_F^2w_{2x}w_{2y}}{(w_F^2+w_{2x}^2)(w_F^2+w_{2y}^2)}}$. On a η = 1 si $w_{2x} = w_{2y} = w_F$.
+?? Calculer $w_x$, $w_y$ en sortie de cavité, puis $w_{1x}$, $w_{1y}$ après la lentille $f_1$.
+!! $w = \lambda/(\pi\theta)$ avec θ en rad (25° = 0,436 rad ; 30° = 0,524 rad) : $w_x = 1{,}13\,\mu$m et $w_y = 0{,}94\,\mu$m.<br>Après collimation : $w_{1x} = f_1\theta_x = 2{,}18$ mm et $w_{1y} = 2{,}62$ mm.
+?? Tracer η(f₂) pour f₂ ∈ [0, 50 mm]. Conclure.
+!! On a $w_{2x} = w_xf_2/f_1$ et $w_{2y} = w_yf_2/f_1$. Le maximum est atteint vers <b>f₂ ≈ 25 mm</b>, avec <b>η ≈ 99 %</b>, quand $\sqrt{w_{2x}w_{2y}}\approx w_F$. L'ellipticité modérée (1,2) coûte peu. Avec un couplage direct, on n'obtient que 5 à 20 %. → Simulateur « Couplage » pour tracer la courbe.
+
+=== td3 | reseau | Travaux dirigés | TD3 | Réseau de diffraction & laser accordable
+<p>Réseau échelette en réflexion : $\sin\alpha+\sin\beta_k = k\lambda/a$, et $\dfrac{\sin\alpha-1}{n\lambda}\lt k\lt \dfrac{\sin\alpha+1}{n\lambda}$. On prend $\lambda = 700$ nm et $n = 600$ traits/mm, d'où $n\lambda = 0{,}42$.</p>
+?? Configuration à l'ordre 0 : le faisceau incident est sur la normale à la surface ($\alpha = 0$). Ordres et angles ?
+!! $-2{,}38\lt k\lt 2{,}38$, donc <b>k = −2, −1, 0, 1, 2</b>. Avec $\sin\beta_k = 0{,}42k$ : β₀ = 0° (retour sur la source), β±₁ = ±24,8°, β±₂ = ±57,1°. Croquis : éventail symétrique autour de la normale.
+?? Configuration à l'ordre 1 : le faisceau incident est sur la normale aux facettes, avec α = β₁ (Littrow). Calculer α, puis les ordres et les angles.
+!! Littrow : $2\sin\alpha = n\lambda$, donc $\sin\alpha = 0{,}21$ et <b>α = 12,1°</b>. Les ordres vérifient $-1{,}88\lt k\lt 2{,}88$, donc <b>k = −1, 0, 1, 2</b>. Avec $\sin\beta_k = 0{,}42k-0{,}21$ : β₁ = +12,1° (retour vers la source), β₀ = −12,1° (spéculaire), β₋₁ = −39,1°, β₂ = +39,1°.
+?? Intérêt de la configuration à l'ordre 1 pour un laser à cavité étendue ?
+!! À l'ordre 0, ce qui revient dans la diode est la réflexion spéculaire : le réseau agit comme un miroir, <b>sans sélection de λ</b>. À l'ordre 1, la λ renvoyée dans la diode dépend de l'angle ($2\sin\theta = n\lambda$) : le réseau est un <b>filtre accordable</b> intra-cavité. En le tournant, on accorde le laser, et l'ordre 0 sert de sortie. Le blaze concentre l'énergie dans l'ordre 1, ce qui limite les pertes.
+
+=== td4 | cavite | Travaux dirigés | TD4 | Condition de phase & largeur spectrale d'un laser
+<p>Cavité de 2 miroirs plans, longueur L, indice intérieur $n_2$ et indice extérieur $n_1$. On a $t_{12} = \frac{2n_1}{n_1+n_2}$, $r_{12} = \frac{n_1-n_2}{n_1+n_2}$, $E_T = E_it_{12}t_{21}\frac{e^{i\phi/2}}{1-r_{21}^2e^{i\phi}}$ et $\frac{I_t}{I_i} = \frac{1}{1+\frac{4R}{(1-R)^2}\sin^2(\phi/2)}$.</p>
+?? Coefficients en intensité R et T. Vérifier que T + R = 1.
+!! $R = r_{12}^2 = \left(\frac{n_1-n_2}{n_1+n_2}\right)^2$ et $T = \frac{n_2}{n_1}t_{12}^2 = \frac{4n_1n_2}{(n_1+n_2)^2}$. Leur somme vaut $\frac{(n_1-n_2)^2+4n_1n_2}{(n_1+n_2)^2} = 1$. Pour un semi-conducteur dans l'air ($n = 3{,}5$), on trouve R ≈ 0,31 : c'est l'origine du « R = 30 % » des faces clivées.
+?? Conditions de maximum et de minimum de la fonction de transfert.
+!! Maximum ($I_t = I_i$) si $\sin(\phi/2) = 0$, soit $\phi = 2m\pi$ : $2n_2L = m\lambda$ (interférences constructives, condition de phase vue en cours). Minimum si $\phi = (2m+1)\pi$, avec $\frac{I_t}{I_i} = \left(\frac{1-R}{1+R}\right)^2$ (interférences destructives).
+?? Établir $ISL_\nu$ et $ISL_\lambda$. Interpréter $1/ISL_\nu$.
+!! $\frac{\phi}{2\pi} = \frac{2n_2L}{\lambda} = \frac{2n_2L}{c}\nu$, donc une période de $2\pi$ correspond à $ISL_\nu = \frac{c}{2n_2L}$. Ensuite $ISL_\lambda = \frac{\lambda^2}{c}ISL_\nu = \frac{\lambda^2}{2n_2L}$. $1/ISL_\nu = \tau_{AR}$ est le temps d'un aller-retour dans la cavité.
+?? Tracé d'Airy pour R = 1 %, 30 % et 99 % : que constate-t-on ? Exprimer la finesse F(R), puis faire l'AN.
+!! Plus R augmente, plus les pics sont fins et le contraste élevé. La demi-largeur vérifie $\sin^2(\pi\delta\nu/ISL) = \frac{(1-R)^2}{4R}$, donc $F = \dfrac{\pi}{2\arcsin\left(\frac{1-R}{2\sqrt R}\right)}\approx\dfrac{\pi\sqrt R}{1-R}$.<br>R = 30 % : 2,27 (exacte) ou 2,46 (approchée). R = 99 % : 312,6 (les deux formules coïncident).
+?? Montrer que $2\pi\tau_{ph}$ s'exprime simplement en fonction de Δν (avec $\tau_{ph} = \tau_{AR}F/2\pi$).
+!! $2\pi\tau_{ph} = \tau_{AR}F = \dfrac{F}{ISL_\nu} = \dfrac1{\Delta\nu}$, donc $\boxed{\Delta\nu = \dfrac{1}{2\pi\tau_{ph}}}$. Au passage, $-1/\ln R\approx\sqrt R/(1-R)$ pour R ≥ 0,5 (figure 4.2), ce qui justifie l'approximation.
+?? Calculer $\tau_{AR}$, $\alpha_{FP}$, $\tau_{ph}$, Δν et Q pour (L = 120 µm, R = 30 %) et (L = 1 µm, R = 99 %), avec n = 3,5 et λ = 1,55 µm. Conclure.
+!! <table><tr><th></th><th>120 µm, 30 %</th><th>1 µm, 99 %</th></tr><tr><td>$\tau_{AR}$</td><td>2,8 ps</td><td>23 fs</td></tr><tr><td>$\alpha_{FP} = -\ln(R^2)/2L$</td><td>100 cm⁻¹</td><td>100 cm⁻¹</td></tr><tr><td>$\tau_{ph} = n/(c\alpha_{FP})$</td><td>1,16 ps</td><td>1,16 ps</td></tr><tr><td>Δν</td><td>137 GHz</td><td>137 GHz</td></tr><tr><td>Q = ν/Δν</td><td>≈ 1410</td><td>≈ 1410</td></tr></table>Avec l'approximation $F$, on trouve 1,10 ps et 145 GHz pour la 1<sup>re</sup> cavité. <b>Conclusion</b> : les deux cavités sont équivalentes. Une micro-cavité (VCSEL) compense sa petite longueur par des miroirs très réfléchissants.
+?? Justifier « cavité froide ». Calculer $\Delta\nu_L$ pour P = 7 mW, λ = 1,55 µm, L = 120 µm. Deux conclusions.
+!! On parle de cavité froide car on n'a pas tenu compte du milieu à gain (émissions spontanée et stimulée, absorption). $h\nu = 6{,}62\cdot10^{-34}\times1{,}935\cdot10^{14} = 1{,}28\cdot10^{-19}$ J, d'où $\Delta\nu_L = \dfrac{1{,}28\cdot10^{-19}}{7\cdot10^{-3}}(1{,}37\cdot10^{11})^2\approx$ <b>0,34 MHz</b> (0,39 MHz avec Δν = 145 GHz), soit ≈ 3·10⁻³ pm.<br>① La raie active est environ 4·10⁵ fois plus fine que la raie froide : c'est l'effet de l'émission stimulée. ② $\Delta\nu_L\propto1/P$ : la raie s'affine quand la puissance augmente. Elle s'affine aussi avec une cavité de meilleure qualité (Δν plus petit).
+
+=== td5 | interf | Travaux dirigés | TD5 | Vélocimétrie laser
+<p>Un laser (λ = 635 nm) est divisé en 2 faisceaux parallèles d'amplitude $E_0$, distants de Δx = 3 cm. Ils se croisent au foyer d'une lentille (F' = 400 mm) avec un demi-angle θ. Une particule traverse la zone d'interférence selon x.</p>
+?? Écrire $\vec E_1$, $\vec E_2$ et le champ résultant.
+!! $\vec E_j(\vec r,t) = \vec E_0\cos(\omega t-\vec k_j\cdot\vec r)$, avec $\vec k_1 = k(\sin\theta,0,\cos\theta)$ et $\vec k_2 = k(-\sin\theta,0,\cos\theta)$ dans le plan (x, z), et $k = 2\pi/\lambda$. Le champ résultant est $\vec E = \vec E_1+\vec E_2$ (superposition).
+?? En déduire l'intensité I(r).
+!! $I = \langle E^2\rangle = \frac{E_0^2}{2}+\frac{E_0^2}{2}+E_0^2\langle2\cos(\omega t-\vec k_1\cdot\vec r)\cos(\omega t-\vec k_2\cdot\vec r)\rangle = E_0^2\left[1+\cos\big((\vec k_1-\vec k_2)\cdot\vec r\big)\right]$. Le terme en $2\omega$ a une moyenne temporelle nulle.
+?? Dans le plan z = 0, exprimer I en fonction de θ, λ et x.
+!! $(\vec k_1-\vec k_2)\cdot\vec r = 2k\sin\theta\,x$, donc $I(x) = E_0^2\left[1+\cos\left(\dfrac{4\pi\sin\theta}{\lambda}x\right)\right]$.
+?? Position des franges brillantes et sombres, puis interfrange.
+!! Franges brillantes en $x = m\dfrac{\lambda}{2\sin\theta}$, sombres en $x = \left(m+\tfrac12\right)\dfrac{\lambda}{2\sin\theta}$. L'interfrange vaut <b>$i = \dfrac{\lambda}{2\sin\theta}$</b>.
+?? Application : calculer θ, i, puis $V_x$ pour f = 5 MHz.
+!! $\tan\theta = 15/400$, donc θ = 2,15°. Ensuite $i = 635\cdot10^{-9}/(2\sin2{,}15°) = $ <b>8,47 µm</b>. Enfin $V_x = i\cdot f = 8{,}47\cdot10^{-6}\times5\cdot10^6 = $ <b>42,4 m/s ≈ 153 km/h</b>. Verdict : excès de vitesse 😄
+
+=== a25-2 | gauss | Annale DS déc. 2025 | DS 2025 · II (3 pts) | Analyse spatiale d'un laser He-Ne
+<p>Données Thorlabs HNL008L : λ = 632,8 nm, P = 0,8 mW, diamètre du faisceau (1/e²) 0,48 mm, divergence en angle total 1,7 mrad, ISL = 1090 MHz. MPE ≈ 2,55 mW/cm² (ANSI Z136.1-2022).</p>
+?? II.1 Expliquer le fonctionnement du laser à partir du diagramme d'énergie. Lister les λ permises et l'élément sélectif de la raie rouge. (1 pt)
+!! Une décharge électrique excite l'He vers ses niveaux métastables 2¹S₀ et 2³S₁. Par collisions, l'He transfère son énergie aux niveaux 5s et 4s du Ne (énergies voisines) : il y a inversion de population dans le Ne. Raies permises : <b>3391 nm</b> (5s→4p), <b>633 nm et 543 nm</b> (5s→3p), <b>1152 nm et 1523 nm</b> (4s→3p). L'élément sélectif est l'ensemble des <b>miroirs diélectriques multicouches</b>, très réfléchissants à 632,8 nm uniquement.
+?? II.2a Intensité I (W/cm²) en sortie immédiate de cavité, pour un faisceau circulaire. (0,75 pt)
+!! $S = \pi D^2/4 = \pi(0{,}048)^2/4 = 1{,}81\cdot10^{-3}$ cm², donc $I = P/S = 0{,}8\cdot10^{-3}/1{,}81\cdot10^{-3}\approx$ <b>0,44 W/cm²</b>. L'intensité crête du profil gaussien vaut $2P/(\pi w^2)$, soit 0,88 W/cm².
+?? II.2b Comparer à la MPE. (0,25 pt)
+!! 0,44 W/cm² / 2,55 mW/cm² ≈ <b>170 fois la MPE</b> : le faisceau est dangereux pour l'œil, qui focalise en plus la lumière sur la rétine.
+?? II.3 Déterminer le NOHD (avec un croquis).
+!! Le diamètre croît selon $D(z) = D_0+\Theta z$ (cône de demi-angle Θ/2). On cherche $D$ tel que $P/(\pi D^2/4) = MPE$ : $D = \sqrt{\dfrac{4\times0{,}8}{\pi\times2{,}55}} = 0{,}632$ cm = 6,32 mm. Donc $NOHD = \dfrac{6{,}32-0{,}48}{1{,}7\cdot10^{-3}}$ mm ≈ <b>3,4 m</b>.
+
+=== a25-3 | cavite | Annale DS déc. 2025 | DS 2025 · III (3 pts) | Analyse spectrale d'un laser He-Ne
+<p>Même laser, avec un indice des gaz égal à 1 et ISL = 1090 MHz. La courbe de gain est assimilée à une gaussienne de largeur totale ≈ 2 pm à 6σ (élargissement Doppler).</p>
+?? III.1 Longueur de cavité L. (1 pt)
+!! $ISL_\nu = \dfrac{c}{2L}$, donc $L = \dfrac{3\cdot10^8}{2\times1{,}09\cdot10^9} = $ <b>13,8 cm</b>.
+?? III.2 $ISL_\lambda$ en pm, à 10⁻² près. (0,5 pt)
+!! $ISL_\lambda = \dfrac{\lambda^2}{2L} = \dfrac{(632{,}8\cdot10^{-9})^2}{2\times0{,}1376} = $ <b>1,46 pm</b>. On obtient le même résultat avec $\lambda^2ISL_\nu/c$.
+?? III.3a Qu'observe-t-on sur un spectromètre de résolution 0,1 nm ? (0,5 pt)
+!! Un seul pic à 632,8 nm, de largeur ≈ 0,1 nm : c'est la <b>fonction d'appareil</b> du spectromètre. Les modes, espacés de 1,46 pm, et la courbe de gain, large de 2 pm, sont 50 à 70 fois plus fins que la résolution : on ne les résout pas.
+?? III.3b Nombre de fréquences pouvant entrer en résonance (avec une esquisse spectrale). (1 pt)
+!! Largeur de gain / ISL = 2/1,46 ≈ 1,4. Selon la position du peigne par rapport au centre de la gaussienne, <b>1 ou 2 modes longitudinaux</b> peuvent osciller. Esquisse : une gaussienne de 2 pm de large, sous laquelle tombent 1 à 2 raies espacées de 1,46 pm.
+
+=== a25-4 | gauss | Annale DS déc. 2025 | DS 2025 · IV (8 pts) | Filtrage spatial d'une source laser
+<p>$I(r,z) = I_0\exp(-2r^2/w^2(z))$. On collimate ($w_1$), on focalise avec une lentille de focale f, et on place un diaphragme de rayon a au foyer image. La puissance s'écrit $P = \iint I\,dx\,dy$.</p>
+?? IV.1 Montrer que $T = 1-\exp(-2a^2/w_2^2)$ pour le mode fondamental. (3 pts)
+!! En polaires, $dx\,dy = 2\pi r\,dr$. On a $P(a) = \int_0^aI_0e^{-2r^2/w_2^2}2\pi r\,dr = I_0\dfrac{\pi w_2^2}{2}\left[1-e^{-2a^2/w_2^2}\right]$ et $P(\infty) = I_0\dfrac{\pi w_2^2}{2}$, donc $T = P(a)/P(\infty) = 1-e^{-2a^2/w_2^2}$.
+?? IV.2 Pour TEM₀₁/TEM₁₀ ($H_1(X) = 2X$), montrer que $T' = 1-e^{-2a^2/w_2^2}\left[1+\dfrac{2a^2}{w_2^2}\right]$. (3 pts)
+!! Pour TEM₁₀ : $I\propto H_1^2\left(\frac{x\sqrt2}{w}\right)e^{-2r^2/w^2} = \dfrac{8x^2}{w^2}e^{-2r^2/w^2}$. En polaires, $x^2 = r^2\cos^2\varphi$ et $\int_0^{2\pi}\cos^2\varphi\,d\varphi = \pi$, donc $P(a)\propto\int_0^ar^3e^{-2r^2/w^2}dr$. Avec $Y = r^2$ et $dY = 2r\,dr$ : $\frac12\int_0^{a^2}Ye^{-2Y/w^2}dY$. Une intégration par parties donne, avec $u = 2a^2/w^2$, le résultat normalisé $1-e^{-u}(1+u)$. CQFD.
+?? IV.3 AN : calculer T'/T pour λ = 850 nm, w₁ = 500 µm, f = 2,3 mm, a = 1 µm. Conclure. (2 pts)
+!! $w_2 = \lambda f/(\pi w_1) = 1{,}245\,\mu$m, puis $u = 2a^2/w_2^2 = 1{,}291$. On obtient $T = 1-e^{-1{,}291} = $ <b>0,725</b> et $T' = 1-0{,}275\times2{,}291 = $ <b>0,370</b>, d'où <b>T'/T ≈ 0,51</b>.<br>Conclusion : le diaphragme transmet 2 fois moins bien le mode d'ordre supérieur que le mode fondamental. C'est un <b>filtre spatial</b>, qui favorise le TEM₀₀ et « nettoie » le faisceau.
+
+=== a24-c | laser | Annale DS oct. 2024 | DS 2024 · Cours (10 pts) | Les 10 questions de cours
+<p>1 pt par question, durée conseillée 30 min. Rédige une réponse de 3 à 5 lignes avant d'afficher la correction.</p>
+?? Q1. Pourquoi l'accordabilité observée avec le laser à cavité étendue du TP semble-t-elle continue ?
+!! L'ISL de la cavité étendue (L de quelques cm) vaut quelques pm ($\lambda^2/2nL$), soit bien moins que la résolution du spectromètre (0,28 nm). Les sauts de modes successifs ne sont donc pas résolus et le balayage paraît continu.
+?? Q2. Quelle propriété du réseau de diffraction est utilisée dans ce TP ?
+!! Sa <b>dispersion angulaire</b> dans les ordres non nuls : l'angle diffracté dépend de λ. En configuration de Littrow ($2\sin\theta = n\lambda$), seule une λ est renvoyée dans le milieu à gain, et la rotation du réseau permet l'accord. Le blaze optimise l'efficacité dans l'ordre 1.
+?? Q3. Peut-on observer l'étalement spectral réel d'un laser avec un spectromètre « haute résolution » (0,1 nm) ? Pourquoi ?
+!! Non. La largeur de raie d'un laser (de l'ordre du MHz, soit environ 10⁻³ à 10⁻² pm) est 3 à 4 ordres de grandeur sous la résolution. On observe la fonction d'appareil du spectromètre.
+?? Q4. Principe de mesure de l'étalement spectral d'une source cohérente ? Ordre de grandeur en longueur d'onde et en fréquence ?
+!! On utilise le <b>battement optique auto-hétérodyne retardé</b> : on fait interférer le laser avec lui-même, retardé par 25 km de fibre ($\tau_0\gg\tau_c$), avec un décalage de 80 MHz par un modulateur acousto-optique. La photodiode transpose le battement en signal électrique, qu'on lit sur un analyseur de spectre électrique. On obtient une Lorentzienne dont on divise la largeur à −3 dB par 2. Ordre de grandeur : quelques MHz, soit environ 10⁻³ à 10⁻² pm à 1,55 µm.
+?? Q5. Rappelez et détaillez les 3 briques de base d'un laser.
+!! Milieu amplificateur (émission stimulée, courbe de gain), pompage (création de l'inversion de population, optique ou électrique) et cavité résonante (rétroaction, sélection des modes longitudinaux et transverses).
+?? Q6. Pourquoi un matériau à 2 niveaux discrets ne peut-il pas servir à faire un laser ?
+!! Avec 2 niveaux, absorption et émission stimulée sont équiprobables. Le pompage égalise au mieux les populations : on atteint la transparence, mais jamais l'inversion. Il faut 3 ou 4 niveaux.
+?? Q7. Pourquoi utilise-t-on souvent une photodiode pour compléter l'analyse spectrale d'une source ?
+!! Le spectromètre ne donne qu'une forme relative (unités arbitraires). La photodiode donne la puissance absolue, ce qui permet de calibrer le spectre en densité spectrale (µW/nm), car $\int I\,d\lambda = P$.
+?? Q8. Propriétés d'un réseau de Bragg fibré photo-inscrit ? Champ d'applications ?
+!! C'est une modulation périodique de l'indice du cœur ($\Lambda$), qui donne une réflexion sélective (≈ 0,2 nm) à $\lambda_B = 2n_e\Lambda$ et une transmission ailleurs. $\lambda_B$ varie avec T (a ≈ 7,8·10⁻⁶/°C), l'allongement (b ≈ 0,78) et la pression. Applications : capteurs (BTP, structures, température, contraintes), filtres et multiplexage télécom, miroirs de lasers à fibre.
+?? Q9. Quel phénomène limite la qualité de collimation ? Pourquoi apparaît-il ?
+!! La <b>diffraction</b> : la lumière est une onde, et un faisceau de taille finie $w_0$ diverge nécessairement avec $\theta = M^2\lambda/(\pi w_0)$. L'optique géométrique ne prévoit pas cet effet.
+?? Q10. Que représente l'invariant optique ? Quelle méthode expérimentale permet d'y accéder ?
+!! C'est le produit $w\theta = M^2\lambda/\pi$, conservé à travers un système optique parfait : on ne peut pas réduire à la fois la taille et la divergence. On l'obtient en mesurant le profil $w(z)$ à la caméra, après collimation puis après focalisation par une 2<sup>e</sup> lentille (TP2). L'ajustement de $w(z) = w_i\sqrt{1+(M^2\lambda z/\pi w_i^2)^2}$ donne $w_i$, $M^2$ et θ.
+
+=== a24-e | interf | Annale DS oct. 2024 | DS 2024 · Exercice (10 pts) | Modulateur de phase fibré
+<p>Un champ $E_0\cos\omega t$ ($I_0 = E_0^2/2$) se partage en 2 voies égales. À chaque nœud, le champ est divisé par $\sqrt2$. La voie haute est déphasée de $\Delta\phi$ par effet Pockels, sous l'action d'une tension V. La courbe P(V) vaut 8 mW à V = 0 et 0 à V ≈ 6 V. On ajoute une modulation à 1 GHz de −5 dBm (analyseur 50 Ω). Le signal traverse ensuite 150 km de fibre à 0,2 dB/km, puis une photodiode de 1 A/W chargée par 50 Ω.</p>
+?? Établir $I_1 = \frac{I_0}{2}[1+\cos\Delta\phi]$. (4 pts)
+!! Après le nœud d'entrée, chaque voie porte $\frac{E_0}{\sqrt2}\cos\omega t$, et la voie haute devient $\frac{E_0}{\sqrt2}\cos(\omega t+\Delta\phi)$. Au nœud de sortie, chacun des deux champs est à nouveau divisé par $\sqrt2$, d'où $E = \frac{E_0}{2}[\cos(\omega t+\Delta\phi)+\cos\omega t]$. Ensuite $I_1 = \langle E^2\rangle = \frac{E_0^2}{4}\left[\frac12+\frac12+\langle2\cos(\omega t+\Delta\phi)\cos\omega t\rangle\right] = \frac{E_0^2}{4}(1+\cos\Delta\phi) = \frac{I_0}{2}(1+\cos\Delta\phi)$. Au maximum, $I_1 = I_0$ : il n'y a aucune perte.
+?? Déduire du tracé la pente de conversion maximale η. (2 pts)
+!! On a $P(V) = 4[1+\cos(\pi V/6)]$ mW, avec $V_\pi\approx6$ V. La pente $|dP/dV| = 4\frac\pi6\sin(\pi V/6)$ est maximale à <b>V = 3 V</b> (quadrature, mi-hauteur) : <b>η ≈ 2,1 mW/V</b>. On peut aussi la lire graphiquement : la tangente à P = 4 mW, V = 3 V.
+?? Tension efficace modulante équivalente (mV). (1 pt)
+!! −5 dBm correspond à $10^{-0{,}5}$ mW = 0,316 mW, et $V_{rms} = \sqrt{PR} = \sqrt{0{,}316\cdot10^{-3}\times50} = $ <b>126 mV</b>.
+?? Puissance optique modulante efficace $P_{rms}$ (µW). (1 pt)
+!! $P_{rms} = \eta V_{rms} = 2{,}09\times0{,}126 = 0{,}263$ mW = <b>263 µW</b>.
+?? Niveau en dBm de la puissance électrique mesurée en sortie. (2 pts)
+!! Pertes de la fibre : 150 × 0,2 = 30 dB (×10⁻³), d'où $P_{opt} = 0{,}263\,\mu$W. Photodiode : $I = 1\times0{,}263\,\mu$A. Puissance électrique : $P_e = RI^2 = 50\times(0{,}263\cdot10^{-6})^2 = 3{,}5\cdot10^{-12}$ W = <b>−84,6 dBm</b>. Rappel : la perte optique de 30 dB devient 60 dB en électrique.
+
+=== prep | mesure | Préparation des TP | TP1–TP4 | Questions de préparation des TP
+<p>Ces questions de préparation, tirées des énoncés de TP, sont de bons candidats aux questions de cours.</p>
+?? TP4 : fréquence optique associée à 1,55 µm ? Pourquoi cette longueur d'onde ?
+!! $\nu = c/\lambda = 3\cdot10^8/1{,}55\cdot10^{-6} = $ <b>193,5 THz</b>. C'est le minimum d'atténuation de la silice (≈ 0,2 dB/km).
+?? TP4 : sachant qu'un analyseur de spectre monte à quelques GHz, pourquoi le battement est-il incontournable ?
+!! 193 THz est 10⁵ fois au-dessus de la bande de l'analyseur. Le battement ($\cos A\cos B$) et la photodiode, qui moyenne la somme $A+B$, ramènent l'information spectrale à la fréquence différence, centrée sur 80 MHz grâce au modulateur acousto-optique.
+?? TP4 : unités de I(t) et de E(t) ?
+!! E en V/m, et I en W/m², avec $I\propto|E|^2$.
+?? TP4 : montrer que le rendement quantique s'écrit $\eta = \frac{dP}{dI}\cdot\frac{\lambda[\mu m]}{1{,}24}$.
+!! Pendant ΔT, on émet $\Delta P\,\Delta T/h\nu$ photons et on consomme $\Delta I\,\Delta T/q$ électrons, donc $\eta = \dfrac{dP}{dI}\dfrac{q}{h\nu} = \dfrac{dP}{dI}\dfrac{q\lambda}{hc}$. Comme $hc/q = 1{,}24$ µm·V, on obtient $\eta = \dfrac{dP}{dI}\cdot\dfrac{\lambda[\mu m]}{1{,}24}$.
+?? TP4 : tension efficace associée à 1 mW sur l'analyseur (50 Ω) ?
+!! $V = \sqrt{PR} = \sqrt{10^{-3}\times50} = $ <b>224 mV</b>.
+?? TP1 : une photodiode de 0,5 A/W délivre 0,25 mA. Puissance en mW et en dBm ?
+!! P = 0,25/0,5 = 0,5 mW, et $10\log(0{,}5) = $ <b>−3 dBm</b>.
+?? TP1 : coupleur avec P₁ = 1 mW en entrée, P₃ = 0,48 mW et P₄ = 0,47 mW en sortie. Pertes d'insertion ? Équilibré ?
+!! $-10\log(0{,}48) = 3{,}19$ dB et $-10\log(0{,}47) = 3{,}28$ dB. Les deux voies reçoivent ≈ 50 %, donc le coupleur est équilibré (3 dB), avec ≈ 0,2 dB de pertes en excès.
+?? TP1 : décalage de Bragg attendu pour ΔT = 30 °C à 1550 nm ?
+!! $\Delta\lambda_B = a\lambda_B\Delta T = 7{,}8\cdot10^{-6}\times1550\times30\approx$ <b>0,36 nm</b> (≈ 12 pm/°C).
+?? TP3 : réseau de 1200 tr/mm, α = 0, λ = 740 nm. Ordres permis et écart angulaire entre les ordres 0 et 1 ?
+!! $n\lambda = 0{,}888$, donc |k| < 1,13 et <b>k = −1, 0, 1</b>. $\beta_1 = \arcsin(0{,}888) = $ <b>62,6°</b>, ce qui est aussi l'écart entre les ordres 0 et 1. L'angle de Littrow vaut $\arcsin(0{,}444) = 26{,}4°$, proche du blaze (26,73°).
+?? TP2 : exprimer le produit $w_1\theta_1$. Comment l'appelle-t-on ?
+!! $w_1\theta_1 = \dfrac{M^2\lambda}{\pi}$ : c'est l'<b>invariant optique</b> (BPP), le même qu'en sortie de cavité et après focalisation.
+`.trim().split(/\n?^=== /m).filter(Boolean).map(b => {
+  const [head, ...rest] = b.split('\n');
+  const [id, ch, src, tag, title] = head.split(' | ').map(s => s.trim());
+  const body = rest.join('\n'), steps = [];
+  const enonce = body.split(/^\?\? /m)[0];
+  body.split(/^\?\? /m).slice(1).forEach(s => { const [q, a] = s.split(/^!! /m); steps.push([q.trim(), a.trim()]); });
+  return {id, ch, src, tag, title, enonce, steps};
+});
+
+// Simulateurs interactifs: each sim = sliders -> compute() -> outputs + canvas plot.
+const fmt = (x, d=3) => { if(!isFinite(x)) return '∞'; const a = Math.abs(x); return a!==0 && (a<1e-3 || a>=1e5) ? x.toExponential(2).replace('e','·10^').replace(/\^\+?(-?\d+)/,'<sup>$1</sup>') : (+x.toPrecision(d)).toLocaleString('fr-FR'); };
+const eng = (x, u) => { const p = [[1e12,'T'],[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p'],[1e-15,'f']]; const [m,s] = p.find(([m]) => Math.abs(x) >= m) || p[p.length-1]; return fmt(x/m) + ' ' + s + u; };
+
+const SIMS = [
+ { id:'gauss', t:'🟢 Faisceau gaussien', d:'Propagation $w(z)$ d\'un faisceau, avec son asymptote $\\theta = M^2\\lambda/\\pi w_0$.',
+   p:[['lam','λ (nm)',400,1600,1,633],['w0','w₀ (µm)',1,1000,1,250],['M2','M²',1,3,0.05,1]],
+   f(v,c){ const l=v.lam*1e-9, w=v.w0*1e-6, zr=Math.PI*w*w/(v.M2*l), th=v.M2*l/(Math.PI*w);
+     const zs=[...Array(201)].map((_,i)=>(i-100)/100*4*zr);
+     plot(c,[{x:zs,y:zs.map(z=>w*Math.sqrt(1+(z/zr)**2)*1e3),c:'#35f0a0'},{x:zs,y:zs.map(z=>-w*Math.sqrt(1+(z/zr)**2)*1e3),c:'#35f0a0'},{x:zs,y:zs.map(z=>Math.abs(z)*th*1e3),c:'#35f0a055',dash:1},{x:zs,y:zs.map(z=>-Math.abs(z)*th*1e3),c:'#35f0a055',dash:1}],{xl:'z (m)',yl:'±w (mm)',vx:[-zr,zr],ymin:-w*Math.sqrt(17)*1.05e3,ymax:w*Math.sqrt(17)*1.05e3});
+     return [['z_R',eng(zr,'m')],['θ (demi-angle)',eng(th,'rad')],['θ en degrés',fmt(th*180/Math.PI)+'°'],['w(z_R)',eng(w*Math.SQRT2,'m')],['BPP = wθ',eng(w*th,'m·rad')]]; } },
+ { id:'fp', t:'🟣 Cavité Fabry-Pérot', d:'Fonction d\'Airy, finesse, durée de vie du photon et largeur de raie de la cavité froide.',
+   p:[['R','R',0.01,0.995,0.005,0.3],['L','log₁₀ L (L en µm)',0,5.3,0.01,2.08],['n','n',1,3.5,0.05,3.5],['lam','λ (nm)',400,1600,1,1550]],
+   f(v,c){ const L=10**v.L*1e-6, l=v.lam*1e-9, isl=3e8/(2*v.n*L), F=Math.PI*Math.sqrt(v.R)/(1-v.R), Fe=Math.PI/(2*Math.asin(Math.min(1,(1-v.R)/(2*Math.sqrt(v.R))))), tar=1/isl, tph=v.n*L/(3e8*-Math.log(v.R)), dn=1/(2*Math.PI*tph);
+     const a=[...Array(600)].map((_,i)=>i/200);
+     plot(c,[{x:a,y:a.map(x=>1/(1+4*v.R/(1-v.R)**2*Math.sin(Math.PI*x)**2)),c:'#a78bfa'}],{xl:'ν / ISL',yl:'I_t / I_i',ymin:0,ymax:1.05});
+     return [['L',eng(L,'m')],['ISL_ν',eng(isl,'Hz')],['ISL_λ',eng(l*l/(2*v.n*L),'m')],['τ_AR',eng(tar,'s')],['F ≈ π√R/(1−R)',fmt(F)],['F exacte',fmt(Fe)],['τ_ph (−L/lnR)',eng(tph,'s')],['Δν = 1/2πτ_ph',eng(dn,'Hz')],['Δλ',eng(l*l*dn/3e8,'m')],['Q = ν/Δν',fmt(3e8/l/dn)]]; } },
+ { id:'fibre', t:'🔵 Fibre : fréquence normalisée V', d:'$V = \\frac{2\\pi a}{\\lambda}ON$, avec un régime monomode si $V\\lt 2{,}405$. La courbe montre V en fonction de λ pour la fibre choisie.',
+   p:[['a','rayon de cœur a (µm)',1,50,0.1,4],['ON','ON',0.05,0.5,0.005,0.14],['lam','λ (nm)',400,1700,1,1550]],
+   f(v,c){ const V=2*Math.PI*v.a*v.ON/(v.lam*1e-3), lc=2*Math.PI*v.a*v.ON/2.405*1e3;
+     const ls=[...Array(200)].map((_,i)=>400+i*6.5);
+     plot(c,[{x:ls,y:ls.map(l=>2*Math.PI*v.a*v.ON/(l*1e-3)),c:'#4cc9f0'},{x:[400,1700],y:[2.405,2.405],c:'#ff3b5c',dash:1}],{xl:'λ (nm)',yl:'V',ymin:0,mark:[v.lam,V]});
+     return [['V',fmt(V)],['Régime',V<2.405?'<span style="color:var(--grn)">MONOMODE</span>':'multimode'],['Nb modes ≈ V²/2',V<2.405?'1 (HE₁₁)':'≈ '+Math.round(V*V/2)],['λ de coupure',fmt(lc)+' nm'],['2a max monomode',fmt(2*2.405*v.lam*1e-3/(2*Math.PI*v.ON))+' µm'],['θ acceptance',fmt(Math.asin(Math.min(1,v.ON))*180/Math.PI)+'°']]; } },
+ { id:'grating', t:'🟡 Réseau de diffraction', d:'Ordres observables et angles : $\\sin\\alpha+\\sin\\beta_k = kn\\lambda$.',
+   p:[['n','traits / mm',100,2400,10,600],['lam','λ (nm)',300,1600,1,700],['al','α (°)',-80,80,0.5,0]],
+   f(v,c){ const nl=v.n*1e3*v.lam*1e-9, sa=Math.sin(v.al*Math.PI/180), ks=[];
+     for(let k=Math.ceil((sa-1)/nl);k<=Math.floor((sa+1)/nl);k++){ const s=k*nl-sa; if(Math.abs(s)<1) ks.push([k,Math.asin(s)*180/Math.PI]); }
+     drawGrating(c, v.al, ks);
+     return [['nλ',fmt(nl)],['Encadrement',fmt((sa-1)/nl)+' < k < '+fmt((sa+1)/nl)],['Littrow ordre 1 : θ',Math.abs(nl/2)<1?fmt(Math.asin(nl/2)*180/Math.PI)+'°':'impossible'],...ks.map(([k,b])=>['β('+k+')',fmt(b)+'°'])]; } },
+ { id:'mm', t:'🔵 Couplage diode → fibre (TD2.2)', d:'Rendement $\\eta(f_2)$ d\'un mode elliptique dans une fibre monomode : collimation par $f_1$, puis focalisation par $f_2$.',
+   p:[['tx','θx ½ angle (°)',2,45,0.5,25],['ty','θy ½ angle (°)',2,45,0.5,30],['f1','f₁ (mm)',1,20,0.1,5],['wF','w_F (µm)',1,30,0.1,5.2],['lam','λ (nm)',600,1700,1,1550]],
+   f(v,c){ const l=v.lam*1e-9, wx=l/(Math.PI*v.tx*Math.PI/180), wy=l/(Math.PI*v.ty*Math.PI/180), wF=v.wF*1e-6;
+     const f2=[...Array(500)].map((_,i)=>(i+1)*0.1), eta=f2.map(f=>{const a=wx*f/v.f1,b=wy*f/v.f1;return 4*wF*wF*a*b/((wF*wF+a*a)*(wF*wF+b*b));});
+     const k=eta.indexOf(Math.max(...eta));
+     plot(c,[{x:f2,y:eta.map(e=>e*100),c:'#4cc9f0'}],{xl:'f₂ (mm)',yl:'η (%)',ymin:0,ymax:100,mark:[f2[k],eta[k]*100]});
+     return [['w_x (cavité)',eng(wx,'m')],['w_y (cavité)',eng(wy,'m')],['w_1x = f₁θx',eng(v.f1*1e-3*v.tx*Math.PI/180,'m')],['w_1y',eng(v.f1*1e-3*v.ty*Math.PI/180,'m')],['f₂ optimal',fmt(f2[k])+' mm'],['η max',fmt(eta[k]*100)+' %']]; } },
+ { id:'velo', t:'🩷 Vélocimètre laser (TD5)', d:'Interfrange $i = \\lambda/2\\sin\\theta$ et vitesse $V = i\\,f$.',
+   p:[['lam','λ (nm)',400,1100,1,635],['dx','Δx (mm)',1,60,0.5,30],['F','F\' (mm)',50,1000,5,400],['f','f mesurée (MHz)',0.1,20,0.1,5]],
+   f(v,c){ const th=Math.atan(v.dx/2/v.F), i=v.lam*1e-9/(2*Math.sin(th)), V=i*v.f*1e6;
+     const xs=[...Array(400)].map((_,k)=>k/400*6*i);
+     plot(c,[{x:xs.map(x=>x*1e6),y:xs.map(x=>1+Math.cos(2*Math.PI*x/i)),c:'#f472b6'}],{xl:'x (µm)',yl:'I / E₀²',ymin:0,ymax:2.1});
+     return [['θ',fmt(th*180/Math.PI)+'°'],['interfrange i',eng(i,'m')],['V',fmt(V)+' m/s'],['V',fmt(V*3.6)+' km/h']]; } },
+ { id:'conv', t:'🟠 Convertisseurs express', d:'dBm ↔ mW ↔ V<sub>rms</sub> (50 Ω) et Δλ ↔ Δν. Ces conversions servent dans quasiment tous les exercices.',
+   p:[['dbm','P (dBm)',-90,20,0.1,-5],['lam','λ (nm)',400,1700,1,1550],['dl','Δλ (pm)',0.001,1000,0.001,1]],
+   f(v,c){ const P=1e-3*10**(v.dbm/10), l=v.lam*1e-9; c.style.display='none';
+     return [['P',eng(P,'W')],['V_rms sur 50 Ω',eng(Math.sqrt(P*50),'V')],['I si P optique & σ = 1 A/W',eng(P,'A')],['ν = c/λ',eng(3e8/l,'Hz')],['Δν pour Δλ',eng(3e8*v.dl*1e-12/(l*l),'Hz')],['hν',eng(6.62e-34*3e8/l,'J')]]; } }
+];
+
+const SIMS_HTML = `<h1>🧪 Simulateurs</h1><p class="sub">Fais varier les paramètres pour voir l'effet de chacun : c'est le meilleur moyen de retenir les tendances (R ↑ → raie plus fine, a ↑ → plus de modes…). Les valeurs par défaut sont celles des TD et des annales.</p>
+<div class="row">${SIMS.map(s=>`<a class="pill" href="javascript:document.getElementById('sim-${s.id}').scrollIntoView()">${s.t}</a>`).join('')}</div>
+${SIMS.map(s=>`<section class="sim" id="sim-${s.id}"><h3 style="margin-top:0">${s.t}</h3><p class="sub">${s.d}</p>
+<div class="ctl">${s.p.map(([k,lab,mn,mx,st,df])=>`<label>${lab} : <b id="${s.id}-${k}-v"></b><input type="range" data-s="${s.id}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${df}"></label>`).join('')}</div>
+<canvas id="${s.id}-c"></canvas><div class="out" id="${s.id}-o"></div></section>`).join('')}`;
+
+function initSims(){
+  SIMS.forEach(s => {
+    const upd = () => {
+      const v = {}; s.p.forEach(([k]) => { const el = document.querySelector(`[data-s="${s.id}"][data-k="${k}"]`); v[k] = +el.value; document.getElementById(`${s.id}-${k}-v`).textContent = (+el.value).toLocaleString('fr-FR'); });
+      document.getElementById(s.id+'-o').innerHTML = s.f(v, document.getElementById(s.id+'-c')).map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+    };
+    document.querySelectorAll(`[data-s="${s.id}"]`).forEach(el => el.oninput = upd);
+    upd();
+  });
+}
+
+function ctx2d(c){ const r = window.devicePixelRatio||1, W = c.clientWidth, H = c.clientHeight; c.width = W*r; c.height = H*r; const g = c.getContext('2d'); g.scale(r,r); return [g,W,H]; }
+function plot(c, series, o={}){
+  const [g,W,H] = ctx2d(c), P = {l:52,r:14,t:14,b:34};
+  const xs = series.flatMap(s=>s.x), ys = series.flatMap(s=>s.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = o.ymin ?? Math.min(...ys), y1 = o.ymax ?? (Math.max(...ys)*1.05 || 1);
+  const X = x => P.l + (x-x0)/(x1-x0||1)*(W-P.l-P.r), Y = y => H-P.b - (y-y0)/(y1-y0||1)*(H-P.t-P.b);
+  g.font = '11px JetBrains Mono'; g.fillStyle = '#8d96b2'; g.strokeStyle = '#262e47'; g.lineWidth = 1;
+  for(let i=0;i<=4;i++){ const yv = y0+(y1-y0)*i/4, xv = x0+(x1-x0)*i/4;
+    g.beginPath(); g.moveTo(P.l,Y(yv)); g.lineTo(W-P.r,Y(yv)); g.stroke(); g.fillText(fmtAx(yv), 4, Y(yv)+4);
+    g.fillText(fmtAx(xv), X(xv)-14, H-P.b+15); }
+  g.fillText(o.xl||'', W-P.r-80, H-4); g.fillText(o.yl||'', P.l+4, P.t+8);
+  if(o.vx) o.vx.forEach(x=>{ g.strokeStyle='#ffb54766'; g.setLineDash([4,4]); g.beginPath(); g.moveTo(X(x),P.t); g.lineTo(X(x),H-P.b); g.stroke(); g.setLineDash([]); });
+  series.forEach(s => { g.strokeStyle = s.c; g.lineWidth = 2; g.setLineDash(s.dash?[5,4]:[]); g.beginPath(); s.x.forEach((x,i)=> i?g.lineTo(X(x),Y(s.y[i])):g.moveTo(X(x),Y(s.y[i]))); g.stroke(); g.setLineDash([]); });
+  if(o.mark){ g.fillStyle = '#ff3b5c'; g.beginPath(); g.arc(X(o.mark[0]),Y(o.mark[1]),5,0,7); g.fill(); }
+}
+function fmtAx(v){ const a = Math.abs(v); return a===0 ? '0' : a<0.01||a>=1e4 ? v.toExponential(1) : +v.toPrecision(3); }
+function drawGrating(c, al, ks){
+  const [g,W,H] = ctx2d(c), cx = W/2, cy = H-20, R = Math.min(W/2, H)-30, rad = d => d*Math.PI/180;
+  g.fillStyle = '#cfd6ea'; g.fillRect(cx-120, cy, 240, 6);
+  g.strokeStyle = '#262e47'; g.setLineDash([3,3]); g.beginPath(); g.moveTo(cx,cy); g.lineTo(cx,cy-R); g.stroke(); g.setLineDash([]);
+  const ray = (deg, col, w, lab) => { const x = cx+R*Math.sin(rad(deg)), y = cy-R*Math.cos(rad(deg)); g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(cx,cy); g.lineTo(x,y); g.stroke(); g.fillStyle = col; g.font = '12px Space Grotesk'; g.fillText(lab, x+(x<cx?-38:6), y); };
+  ray(al, '#ff3b5c', 3, 'incident');
+  ks.forEach(([k,b]) => ray(b, k===0?'#e8ebf4':'#ffb547', 1.8, `k=${k}`)); // same angle convention as α: specular k=0 lands on the opposite side
+}
+
+// OptoLab — app shell: routing, progress (localStorage), flashcards (Leitner), QCM, exos, DS blanc.
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const KEY = 'optolab-v1';
+const S = Object.assign({xp:0, days:[], cards:{}, qcm:{}, wrong:[], exos:{}, ds:''}, safeLoad());
+function safeLoad(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} drawXP(); }
+const today = () => new Date().toISOString().slice(0,10);
+function gain(n){ S.xp += n; if(!S.days.includes(today())) S.days.push(today()); save(); }
+function streak(){ let n=0, d=new Date(); while(S.days.includes(d.toISOString().slice(0,10))){ n++; d.setDate(d.getDate()-1); } return n; }
+function drawXP(){ $('#xp').textContent = `⚡ ${S.xp} XP · 🔥 ${streak()} j`; }
+const CH = id => CHAPTERS.find(c => c.id === id);
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function math(el=app){ if(window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,output:window.KATEX_OUT||'htmlAndMathml'}); }
+function render(html){ app.innerHTML = html; math(); window.scrollTo(0,0); }
+function chOpts(sel){ return `<option value="">Tous les chapitres</option>` + CHAPTERS.map(c => `<option value="${c.id}" ${c.id===sel?'selected':''}>${c.icon} ${c.title}</option>`).join(''); }
+
+// ---------- mastery ----------
+function mastery(ch){
+  const cs = CARDS.map((c,i)=>[c,i]).filter(([c])=>!ch||c.ch===ch);
+  const cm = cs.length ? cs.reduce((s,[,i]) => s + ((S.cards[i]?.b||0)/5), 0)/cs.length : 0;
+  const qs = QCM.map((q,i)=>[q,i]).filter(([q])=>!ch||q.ch===ch).map(([,i])=>S.qcm[i]).filter(Boolean);
+  const qm = qs.length ? qs.reduce((s,r)=>s+r.ok/r.n,0)/QCM.filter(q=>!ch||q.ch===ch).length : 0;
+  return Math.round(100*(cm*.5 + qm*.5));
+}
+
+// ---------- pages ----------
+const pages = {
+home(){
+  const due = CARDS.filter((c,i)=>!S.cards[i] || S.cards[i].due <= today()).length;
+  let cd = '';
+  if(S.ds){ const d = Math.ceil((new Date(S.ds) - new Date(today()))/864e5); cd = d>=0 ? `J-${d}` : 'passé'; }
+  render(`
+  <div class="hero">
+    <div class="card" style="--c:var(--red)"><div class="beam"></div>
+      <p class="pill c" style="--c:var(--red)">BUT3 Mesures Physiques · Contrôle Physique Ondulatoire</p>
+      <h1>Révise l'opto comme un laser :<br><span style="color:var(--red)">focalisé</span> et <span style="color:var(--grn)">cohérent</span>.</h1>
+      <p class="sub">Le DS dure 1h30, sans documents, avec un formulaire « en vrac et sans légende ». Il commence par un QCM de 8 questions (≈15 min), suivi d'exercices tirés des TD et TP.</p>
+      <div class="row" style="margin-top:14px">
+        <a class="btn p" href="#/flash">▶ Réviser ${due} cartes</a>
+        <a class="btn" href="#/blanc">⏱ DS blanc</a>
+        <a class="btn" href="#/formulaire">∑ Formulaire</a>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="card"><span>Maîtrise globale</span><div class="big" style="color:var(--grn)">${mastery()}%</div></div>
+      <div class="card"><span>Compte à rebours DS</span><div class="big" style="color:var(--amb)">${cd||'—'}</div>
+        <input type="date" id="dsdate" value="${S.ds}" style="margin-top:6px;width:100%;font-size:13px"></div>
+      <div class="card"><span>Cartes à revoir</span><div class="big">${due}</div></div>
+      <div class="card"><span>Erreurs QCM à retravailler</span><div class="big" style="color:var(--red)">${S.wrong.length}</div></div>
+    </div>
+  </div>
+  <h2>Méthode conseillée</h2>
+  <div class="grid">
+    ${[['1','📖','Lis une fiche','Une fiche par chapitre, avec les encadrés « piège » et « tombé au DS ».'],
+       ['2','🃏','Flashcards','Répétition espacée (5 boîtes) : les cartes ratées reviennent plus souvent.'],
+       ['3','✅','QCM ciblé','Corrections expliquées ; tes erreurs sont gardées pour être retravaillées.'],
+       ['4','✍️','Exos & annales','Corrigés pas à pas : essaie la question avant d\'afficher la correction.'],
+       ['5','⏱','DS blanc','8 QCM en 15 min, puis des questions de cours, comme le vrai DS.']]
+      .map(([n,ic,t,p])=>`<div class="card"><div class="ic">${ic}</div><h3>${n}. ${t}</h3><p>${p}</p></div>`).join('')}
+  </div>
+  <h2>Chapitres</h2>
+  <div class="grid">${CHAPTERS.map(chCard).join('')}</div>`);
+  $('#dsdate').onchange = e => { S.ds = e.target.value; save(); pages.home(); };
+},
+cours(id){
+  if(!id) return render(`<h1>Cours</h1><p class="sub">Fiches condensées du cours et des TD/TP : l'essentiel pour le DS, sans le superflu.</p><div class="grid">${CHAPTERS.map(chCard).join('')}</div>`);
+  const c = CH(id); if(!c) return go('#/cours');
+  const i = CHAPTERS.indexOf(c), prev = CHAPTERS[i-1], next = CHAPTERS[i+1];
+  render(`<div class="layout" style="--c:${c.color}">
+    <aside class="toc" id="toc"></aside>
+    <article class="prose">
+      <p class="pill c" style="--c:${c.color}">Chapitre ${i+1} · ${c.src}</p>
+      <h1>${c.icon} ${c.title}</h1>
+      ${c.html}
+      <div class="row" style="margin-top:30px">
+        <a class="btn p" href="#/flash/${c.id}">🃏 Flashcards du chapitre</a>
+        <a class="btn" href="#/qcm/${c.id}">✅ QCM du chapitre</a>
+      </div>
+      <div class="chap-nav">${prev?`<a class="btn" href="#/cours/${prev.id}">← ${prev.title}</a>`:'<span></span>'}${next?`<a class="btn" href="#/cours/${next.id}">${next.title} →</a>`:''}</div>
+    </article></div>`);
+  const hs = [...app.querySelectorAll('.prose h2')];
+  hs.forEach((h,k) => h.id = 's'+k);
+  $('#toc').innerHTML = hs.map((h,k)=>`<a href="javascript:void 0" data-s="s${k}">${h.textContent}</a>`).join('');
+  $('#toc').onclick = e => { const s = e.target.dataset.s; if(s) document.getElementById(s).scrollIntoView(); };
+},
+formulaire(){ render(`<h1>∑ Formulaire</h1><p class="sub">Les formules marquées <span class="pill c" style="--c:var(--amb)">donnée</span> figuraient dans le formulaire des annales. Toutes les autres sont à connaître par cœur. <a href="javascript:print()">Imprimer</a></p>${FORMULAIRE}`); },
+
+flash(ch){
+  const pool = CARDS.map((c,i)=>({...c,i})).filter(c=>!ch||c.ch===ch);
+  const due = pool.filter(c=>!S.cards[c.i] || S.cards[c.i].due<=today());
+  const boxes = [0,1,2,3,4,5].map(b=>pool.filter(c=>(S.cards[c.i]?.b||0)===b).length);
+  render(`<h1>🃏 Flashcards</h1>
+    <p class="sub">Clique sur la carte (ou appuie sur Espace) pour la retourner, puis évalue-toi. Raccourcis : 1 = raté · 2 = hésitant · 3 = su.</p>
+    <div class="row"><select id="fch">${chOpts(ch)}</select>
+      <button class="btn p" id="fdue">Réviser les cartes dues (${due.length})</button>
+      <button class="btn" id="fall">Tout le paquet (${pool.length})</button></div>
+    <div class="boxes">${boxes.map((n,b)=>`<span title="Boîte ${b}">${b===0?'nouvelles':'boîte '+b} : ${n}</span>`).join('')}</div>
+    <div id="fz"></div>`);
+  $('#fch').onchange = e => go('#/flash/'+e.target.value);
+  $('#fdue').onclick = () => session(shuffle(due));
+  $('#fall').onclick = () => session(shuffle(pool));
+  function session(list){
+    let k = 0;
+    const show = () => {
+      if(k>=list.length){ $('#fz').innerHTML = `<div class="card" style="text-align:center;margin-top:20px"><div class="score" style="color:var(--grn)">✓</div><h3>Session terminée !</h3><p>${list.length} carte(s) revue(s).</p></div>`; return; }
+      const c = list[k], col = CH(c.ch).color;
+      $('#fz').innerHTML = `<p class="prog" style="text-align:center">${k+1} / ${list.length} · ${CH(c.ch).icon} ${CH(c.ch).title}</p>
+        <div class="flip" id="fl"><div class="in">
+          <div class="face" style="border-top:3px solid ${col}"><small>QUESTION</small><div>${c.q}</div></div>
+          <div class="face back" style="border-top:3px solid ${col}"><small>RÉPONSE</small><div>${c.a}</div></div></div></div>
+        <div class="grade"><button class="btn r" data-g="0">✗ Raté</button><button class="btn a" data-g="1">~ Hésitant</button><button class="btn g" data-g="2">✓ Su</button></div>`;
+      math($('#fz'));
+      $('#fl').onclick = () => $('#fl').classList.toggle('on');
+      $('#fz').querySelectorAll('[data-g]').forEach(b => b.onclick = () => grade(+b.dataset.g));
+    };
+    const grade = g => {
+      const c = list[k], st = S.cards[c.i] || {b:0};
+      st.b = g===0 ? 1 : g===1 ? Math.max(1, st.b) : Math.min(5, st.b+1);
+      const d = new Date(); d.setDate(d.getDate() + [0,0,1,3,7,14][st.b] * (g===1?0.5:1));
+      st.due = g===0 ? today() : d.toISOString().slice(0,10);
+      S.cards[c.i] = st; gain(g===2?3:1);
+      if(g===0) list.push(c); // shortcut: failed cards come back at the end of this session
+      k++; show();
+    };
+    document.onkeydown = e => {
+      if(!$('#fl')) return;
+      if(e.code==='Space'){ e.preventDefault(); $('#fl').classList.toggle('on'); }
+      if(['Digit1','Digit2','Digit3'].includes(e.code)) grade(+e.key-1);
+    };
+    show();
+  }
+},
+
+qcm(ch){
+  render(`<h1>✅ QCM</h1><p class="sub">Questions dans le style du DS (QCM de 8 pts). Les propositions sont mélangées à chaque fois, et chaque réponse est expliquée.</p>
+    <div class="row"><select id="qch">${chOpts(ch)}</select>
+      <select id="qn"><option>8</option><option selected>15</option><option>30</option><option value="999">Toutes</option></select>
+      <button class="btn p" id="qgo">Lancer</button>
+      <button class="btn r" id="qwr" ${S.wrong.length?'':'disabled'}>Refaire mes erreurs (${S.wrong.length})</button></div><div id="qz"></div>`);
+  $('#qch').onchange = e => go('#/qcm/'+e.target.value);
+  $('#qgo').onclick = () => { const c = $('#qch').value; quiz($('#qz'), shuffle(QCM.map((q,i)=>i).filter(i=>!c||QCM[i].ch===c)).slice(0, +$('#qn').value)); };
+  $('#qwr').onclick = () => quiz($('#qz'), shuffle(S.wrong));
+},
+
+exos(){
+  const groups = {};
+  EXOS.forEach(e => (groups[e.src] = groups[e.src] || []).push(e));
+  render(`<h1>✍️ Exercices &amp; annales corrigés</h1><p class="sub">Chaque exercice est découpé en questions. Cherche d'abord sur papier, puis affiche la correction de chaque étape.</p>
+    ${Object.entries(groups).map(([g,l])=>`<h2>${g}</h2><div class="grid">${l.map(e=>{const c=CH(e.ch);return `<a class="card" href="#/exo/${e.id}" style="--c:${c.color}"><div class="beam"></div><span class="pill">${e.tag}</span>${S.exos[e.id]?'<span class="pill c" style="--c:var(--grn)">✓ fait</span>':''}<h3>${e.title}</h3><p>${c.icon} ${c.title} · ${e.steps.length} questions</p></a>`}).join('')}</div>`).join('')}`);
+},
+exo(id){
+  const e = EXOS.find(x=>x.id===id); if(!e) return go('#/exos');
+  const c = CH(e.ch);
+  render(`<div style="--c:${c.color}"><a href="#/exos" class="prog">← Exercices</a>
+    <p class="pill c" style="--c:${c.color};margin-top:12px">${e.tag}</p><h1>${e.title}</h1>
+    <div class="enonce">${e.enonce}</div>
+    <div class="row" style="margin:14px 0"><button class="btn" id="all">Tout afficher</button></div>
+    ${e.steps.map(([q,a],k)=>`<div class="step"><div class="sq"><span class="n">${k+1}.</span><div>${q}</div><button class="btn rv">Correction</button></div><div class="sa">${a}</div></div>`).join('')}
+    <div class="row" style="margin-top:20px"><button class="btn g" id="done">${S.exos[id]?'✓ Marqué comme fait':'Marquer comme fait (+20 XP)'}</button><a class="btn" href="#/cours/${c.id}">Revoir la fiche ${c.icon}</a></div></div>`);
+  app.querySelectorAll('.step').forEach(s => s.querySelector('.rv').onclick = () => s.classList.toggle('open'));
+  $('#all').onclick = () => app.querySelectorAll('.step').forEach(s=>s.classList.add('open'));
+  $('#done').onclick = () => { if(!S.exos[id]){ S.exos[id]=1; gain(20); } pages.exo(id); };
+},
+
+sims(){ render(SIMS_HTML); initSims(); },
+
+blanc(){
+  render(`<h1>⏱ DS blanc</h1><p class="sub">Partie I : 8 QCM tirés au hasard en <b>15 min</b> (barème du DS : 1 pt par question). Partie II : 5 questions de cours tirées des annales, auto-corrigées en comparant à la réponse modèle.</p>
+  <button class="btn p" id="go">Démarrer le chrono</button><div id="bz"></div>`);
+  $('#go').onclick = () => {
+    $('#go').remove();
+    const ids = shuffle(QCM.map((q,i)=>i)).slice(0,8);
+    let left = 15*60;
+    const zone = $('#bz');
+    zone.insertAdjacentHTML('beforebegin', `<div class="row" style="justify-content:space-between;position:sticky;top:64px;background:var(--bg);padding:8px 0;z-index:5"><b>Partie I — QCM</b><span class="timer" id="tm"></span></div>`);
+    const tick = () => { const t=$('#tm'); if(!t) return clearInterval(iv); t.textContent = `${left/60|0}:${String(left%60).padStart(2,'0')}`; t.classList.toggle('low', left<120); if(left--<=0){ clearInterval(iv); t.textContent='Temps écoulé !'; finish(); } };
+    const iv = setInterval(tick, 1000); tick();
+    zone.innerHTML = ids.map((i,k)=>qHTML(QCM[i],k,i,true)).join('') + `<button class="btn p" id="fin">Rendre la copie</button>`;
+    math(zone);
+    zone.querySelectorAll('.q').forEach(q => q.querySelectorAll('.opt').forEach(o => o.onclick = () => { q.querySelectorAll('.opt').forEach(x=>x.style.borderColor=''); o.style.borderColor='var(--cy)'; q.dataset.pick=o.dataset.o; }));
+    $('#fin').onclick = finish;
+    function finish(){
+      clearInterval(iv); if(!$('#fin')) return;
+      let pts = 0;
+      zone.querySelectorAll('.q').forEach(q => {
+        const i = +q.dataset.i, ok = q.dataset.pick == QCM[i].a;
+        pts += ok; record(i, ok);
+        q.querySelectorAll('.opt').forEach(o => { o.disabled = true; if(+o.dataset.o===QCM[i].a) o.classList.add('ok'); else if(o.dataset.o===q.dataset.pick) o.classList.add('ko'); });
+        q.insertAdjacentHTML('beforeend', `<div class="exp">${QCM[i].e}</div>`);
+      });
+      $('#fin').remove(); gain(pts*5);
+      const cq = shuffle(CARDS.filter(c=>c.ds)).slice(0,5);
+      zone.insertAdjacentHTML('afterbegin', `<div class="card" style="text-align:center"><div class="score" style="color:${pts>=6?'var(--grn)':pts>=4?'var(--amb)':'var(--red)'}">${pts}/8</div><p>Partie I terminée. Les corrections sont sous chaque question.</p></div>`);
+      zone.insertAdjacentHTML('beforeend', `<h2>Partie II — Questions de cours</h2><p class="sub">Rédige ta réponse sur papier (environ 3 min par question), puis compare.</p>` +
+        cq.map((c,k)=>`<div class="step"><div class="sq"><span class="n">Q${k+1}</span><div>${c.q}</div><button class="btn rv">Réponse</button></div><div class="sa">${c.a}</div></div>`).join(''));
+      math(zone);
+      zone.querySelectorAll('.step').forEach(s => s.querySelector('.rv').onclick = () => s.classList.toggle('open'));
+      $('#tm').textContent = 'Terminé';
+    }
+  };
+}
+};
+
+function chCard(c){ const m = mastery(c.id); return `<a class="card" href="#/cours/${c.id}" style="--c:${c.color}"><div class="beam"></div><div class="ic">${c.icon}</div><h3>${c.title}</h3><p>${c.src}</p><div class="bar"><i style="width:${m}%"></i></div><p class="prog" style="margin-top:6px">maîtrise ${m}%</p></a>`; }
+
+function qHTML(q, k, i, exam){
+  const order = shuffle(q.o.map((t,j)=>j));
+  return `<div class="q" data-i="${i}"><p class="prog">Question ${k+1} · ${CH(q.ch).icon} ${CH(q.ch).title}</p><div>${q.q}</div>
+    ${order.map(j=>`<button class="opt" data-o="${j}">${q.o[j]}</button>`).join('')}</div>`;
+}
+function record(i, ok){
+  const r = S.qcm[i] || {n:0, ok:0}; r.n++; r.ok += ok; S.qcm[i] = r;
+  S.wrong = S.wrong.filter(x=>x!==i); if(!ok) S.wrong.push(i);
+  save();
+}
+function quiz(zone, ids){
+  if(!ids.length){ zone.innerHTML = '<p>Aucune question.</p>'; return; }
+  let k = 0, pts = 0;
+  const show = () => {
+    if(k>=ids.length){ zone.innerHTML = `<div class="card" style="text-align:center;margin-top:20px"><div class="score" style="color:${pts/ids.length>=.7?'var(--grn)':'var(--amb)'}">${pts}/${ids.length}</div><p>${pts===ids.length?'Sans faute 🎯':'Tes erreurs sont gardées dans « Refaire mes erreurs ».'}</p><button class="btn p" onclick="pages.qcm()">Nouveau QCM</button></div>`; return; }
+    const i = ids[k], q = QCM[i];
+    zone.innerHTML = qHTML(q, k, i) + `<p class="prog">${k+1}/${ids.length} · score ${pts}</p>`;
+    math(zone);
+    zone.querySelectorAll('.opt').forEach(o => o.onclick = () => {
+      const ok = +o.dataset.o === q.a; pts += ok; record(i, ok); gain(ok?4:1);
+      zone.querySelectorAll('.opt').forEach(x => { x.disabled = true; if(+x.dataset.o===q.a) x.classList.add('ok'); });
+      if(!ok) o.classList.add('ko');
+      const box = zone.querySelector('.q');
+      box.insertAdjacentHTML('beforeend', `<div class="exp">${ok?'✅ ':'❌ '}${q.e}</div><div class="row" style="margin-top:12px"><button class="btn p" id="nx">Suivante →</button></div>`);
+      math(box);
+      $('#nx').onclick = () => { k++; show(); }; $('#nx').focus();
+    });
+  };
+  show();
+}
+
+window.pages = pages; // inline onclick handlers need it global
+// ---------- router ----------
+function go(h){ location.hash = h; }
+function route(){
+  document.onkeydown = null;
+  const [p, a] = location.hash.replace(/^#\/?/,'').split('/');
+  (pages[p] || pages.home)(a ? decodeURIComponent(a) : undefined);
+  document.querySelectorAll('nav a').forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#/'+(p==='exo'?'exos':p||'')));
+}
+window.addEventListener('hashchange', route);
+drawXP(); route();
+
+});
+</script>
+</body>
+</html>
